@@ -17,3 +17,15 @@ Package.resolved
 
 # Firmware: credenciales Wi‑Fi locales (copia config.example.h -> config.h)
 firmware/esp32_limits/config.h
+
+# Kotlin Multiplatform / Gradle
+.gradle/
+.gradle-home/
+.kotlin/
+build/
+local.properties
+.android-sdk/
+*.hprof
+.DS_Store
+/composeApp/build/
+/composeApp/.cxx/

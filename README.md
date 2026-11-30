@@ -22,6 +22,10 @@ App para iPhone, iPad y Apple Watch (SwiftUI) que muestra los límites de uso de
 
 Usa endpoints no documentados de Claude Code y Codex CLI que pueden cambiar sin aviso.
 
+El repositorio incluye además una segunda app —**Android e iPhone/iPad**— en Kotlin
+Multiplatform (`composeApp/`), con el mismo panel, historial y proveedores, y renovación de
+tokens con `refresh_token`. La app Swift se conserva intacta; los detalles están más abajo.
+
 ## Estructura
 
 ```
@@ -37,9 +41,12 @@ Shared/                     Código común (proveedores, OAuth, llavero, caché,
   History/                  Historial en disco (App Group) y su análisis: reinicios, consumo, proyección
 firmware/esp32_limits/      Sketch Arduino para ESP32 + NeoPixels
 docs/                       Sitio web estático para GitHub Pages
+composeApp/                 App Android/iOS en Kotlin Multiplatform + Compose
+iosApp/                     Host SwiftUI mínimo y .xcodeproj de la app KMP
+gradle/, gradlew, *.gradle.kts, settings.gradle.kts, gradle.properties  Build del proyecto KMP
 ```
 
-## Requisitos
+## Requisitos (app Swift)
 
 - Xcode 26 (o 16+), iPhone con iOS 17+, Apple Watch con watchOS 10+ (opcional).
 - Para probar: un Apple ID (cuenta gratuita). Para publicar: Apple Developer Program (99 $/año).
@@ -105,6 +112,82 @@ no necesitan migrar nada; las siguientes usan `claude.0abc123`. Tras iniciar ses
 `App/Auth/AccountResolver.swift` decide a qué cuenta pertenece el token: si ya estaba conectada
 (mismo id o correo) la actualiza en vez de duplicarla, y si es una cuenta desconectada que dejó
 historial reutiliza su clave para que el historial continúe.
+
+## App Android e iOS en Kotlin Multiplatform (`composeApp/`)
+
+Port de la app Swift a **Kotlin Multiplatform + Compose Multiplatform**, con el mismo dominio
+(modelos, proveedores, historial, alertas) y una interfaz propia en español, solo en tema oscuro
+("instrumento nocturno": fondo casi negro, superficies de cristal, diales y cifras tabulares).
+Paquete `com.ericmargay.personallimits`, nombre visible **Límites**.
+
+Qué incluye hoy:
+
+- **Panel**: dial grande con la ventana más exigida, filtros por proveedor, una tarjeta por cuenta
+  con micro-diales, cuenta atrás, tendencia de 24 h y fila de créditos con importes.
+- **Historial**: gráfico de área, consumo por hora/día, lista de cambios y proyección de la sesión
+  actual. Se guarda solo en el dispositivo.
+- **Ajustes**: cuentas (añadir, apodo, reconectar, desconectar), historial y datos de ejemplo.
+- Proveedores: **Claude, Codex, Cursor, GitHub Copilot** (código de dispositivo real) y **Grok**.
+- Varias cuentas por proveedor con la misma regla de claves que la app Swift (`claude`,
+  `claude.0abc123`) y varias ventanas (`model_scoped`) en Claude.
+- **Renovación de tokens** con `refresh_token` (siguiente apartado).
+
+### Renovación de tokens
+
+Cuando el token caduca —o el proveedor responde 401 al pedir el uso— la app pide uno nuevo a
+`platform.claude.com/v1/oauth/token`, `auth.openai.com/oauth/token` o `auth.x.ai/oauth2/token`
+con el cliente público de cada CLI (sin client secret): JSON para Claude y Codex, formulario para
+Grok, repitiendo el `scope` **concedido**. El par nuevo se guarda; si la respuesta no trae
+`refresh_token` se conserva el usado y, si llega un `id_token` (Codex), se actualizan correo e id
+de cuenta de ChatGPT que necesita la API de uso. Las renovaciones se serializan con un `Mutex` y
+se relee el almacén dentro de la sección crítica: así no se gasta dos veces un refresh token que
+rota. `invalid_grant`, `invalid_scope` y los 401 se tratan como sesión caducada.
+
+Esto cubre también los tokens importados de `~/.claude/.credentials.json` y `~/.codex/auth.json`:
+al renovarlos, **el refresh token rota** y la copia del ordenador puede quedar invalidada (la app
+Swift no los renueva justo por eso). Si prefieres no rotarlos, pega solo el access token.
+
+### Estructura
+
+```
+composeApp/src/commonMain/kotlin/…/core/   modelos, proveedores, refresh, historial, alertas, estado
+composeApp/src/commonMain/kotlin/…/ui/     tema, componentes y pantallas Compose
+composeApp/src/androidMain/                MainActivity y actuales (SharedPreferences, Ktor CIO)
+composeApp/src/iosMain/                    MainViewController y actuales (NSUserDefaults, Ktor Darwin)
+composeApp/src/desktopMain/                harness de escritorio y `renderShots` para capturas
+composeApp/src/desktopTest/                pruebas de renovación con Ktor MockEngine
+iosApp/                                    host SwiftUI mínimo con el .xcodeproj
+```
+
+### Compilar y probar
+
+Requisitos: JDK 17+, Android SDK 36 (`platforms;android-36`, `build-tools;36.0.0`) y Xcode para
+iOS. `local.properties` debe apuntar al SDK (`sdk.dir=…`).
+
+```bash
+./gradlew :composeApp:assembleDebug                  # APK de depuración
+./gradlew :composeApp:desktopTest                    # pruebas de refresh (sin red)
+./gradlew :composeApp:compileKotlinIosSimulatorArm64 # Kotlin/Native para el simulador
+./gradlew :composeApp:renderShots                    # capturas en composeApp/build/screens/
+```
+
+APK: `composeApp/build/outputs/apk/debug/composeApp-debug.apk`. Si `~/.gradle` no es escribible,
+usa `export GRADLE_USER_HOME="$PWD/.gradle-home"`.
+
+Para iOS: abre `iosApp/LimitsApp.xcodeproj` en Xcode, elige un simulador y **Run**; el host
+SwiftUI arranca `MainViewController()` de Compose. El `.xcodeproj` se escribió a mano y aún no se
+ha podido enlazar en un equipo con Xcode, así que trátalo como provisional.
+
+Versiones: Kotlin 2.4.21, Compose Multiplatform 1.11.1, AGP 8.13.2, minSdk 26, compile/target 36.
+
+### Límites conocidos (KMP)
+
+- Verificado: compilación Android (APK), Kotlin/Native para el simulador, pruebas de renovación y
+  capturas generadas con el harness de escritorio. **No se ha ejecutado en emulador ni en iPhone**,
+  ni se han probado llamadas reales a los proveedores.
+- El almacén local es `SharedPreferences` (Android) y `NSUserDefaults` (iOS): **no está cifrado**
+  como el llavero de la app Swift. Migrarlo a Keystore/Keychain está pendiente.
+- Sin widgets, Apple Watch ni envío al ESP32; el historial se guarda en ese mismo almacén local.
 
 ## Widget y Apple Watch
 
@@ -245,7 +328,7 @@ programados tras 60 días sin actividad en el repo; si te llega ese correo, reac
 El aviso de transparencia se muestra en el primer arranque (`DisclosureView`) y queda accesible
 en Ajustes → Disponibilidad; el sitio lo repite en la FAQ, en los términos y en la página de estado.
 
-## Limitaciones conocidas
+## Limitaciones conocidas (app Swift)
 
 - iOS decide cuándo ejecutar la actualización en segundo plano (típicamente cada 15–60 min si
   usas la app con regularidad).
