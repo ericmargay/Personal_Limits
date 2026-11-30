@@ -10,7 +10,9 @@ struct ClaudeProvider: UsageProvider {
     static let profileURL = URL(string: "https://api.anthropic.com/api/oauth/profile")!
     static let oauthBeta = "oauth-2025-04-20"
 
-    let oauth = OAuthConfig(
+    var signInMethod: SignInMethod { .oauth(Self.oauthConfig) }
+
+    static let oauthConfig = OAuthConfig(
         clientID: "9d1c250a-e61b-44d9-88ed-5944d1962f5e",
         authorizeURL: "https://claude.com/cai/oauth/authorize",
         tokenURL: "https://platform.claude.com/v1/oauth/token",
@@ -24,19 +26,6 @@ struct ClaudeProvider: UsageProvider {
         extraAuthorizeParams: ["code": "true"],
         exchangeHeaders: ["anthropic-beta": Self.oauthBeta]
     )
-
-    private struct Payload: Decodable {
-        struct Window: Decodable {
-            var utilization: LooseDouble?
-            var percent: LooseDouble?
-            var resetsAt: String?
-            var value: Double? { utilization?.value ?? percent?.value }
-        }
-        var fiveHour: Window?
-        var sevenDay: Window?
-        var sevenDayOpus: Window?
-        var sevenDaySonnet: Window?
-    }
 
     private struct Profile: Decodable {
         struct Account: Decodable {
@@ -56,34 +45,17 @@ struct ClaudeProvider: UsageProvider {
 
     func fetchUsage(token: String, credential: Credential) async throws -> ProviderUsage {
         let data = try await HTTP.json(authorized(Self.usageURL, token: token))
-        let payload: Payload
-        do {
-            payload = try HTTP.decoder.decode(Payload.self, from: data)
-        } catch {
-            throw ProviderError.badResponse("JSON de Claude no reconocido")
+        guard let json = (try? JSONSerialization.jsonObject(with: data)) as? [String: Any] else {
+            throw ProviderError.badResponse(String(localized: "JSON de Claude no reconocido"))
         }
-
-        var windows: [UsageWindow] = []
-        if let window = payload.fiveHour, let percent = window.value {
-            windows.append(UsageWindow(id: "five_hour", label: "Sesión", detail: "ventana de 5 h",
-                                       percent: percent, resetsAt: HTTP.date(iso: window.resetsAt)))
-        }
-        if let window = payload.sevenDay, let percent = window.value {
-            windows.append(UsageWindow(id: "seven_day", label: "Semana", detail: "7 días, todos los modelos",
-                                       percent: percent, resetsAt: HTTP.date(iso: window.resetsAt)))
-        }
-        // Las ventanas semanales por modelo suelen venir a null; se añade la que exista.
-        if let window = payload.sevenDayOpus, let percent = window.value {
-            windows.append(UsageWindow(id: "seven_day_opus", label: "Semana · Opus", detail: "7 días",
-                                       percent: percent, resetsAt: HTTP.date(iso: window.resetsAt)))
-        } else if let window = payload.sevenDaySonnet, let percent = window.value {
-            windows.append(UsageWindow(id: "seven_day_sonnet", label: "Semana · Sonnet", detail: "7 días",
-                                       percent: percent, resetsAt: HTTP.date(iso: window.resetsAt)))
-        }
-        guard !windows.isEmpty else { throw ProviderError.badResponse("sin ventanas de uso") }
+        // Sesión, semana y (solo en Max/Team) las ventanas por modelo como Fable;
+        // el saldo de créditos de uso extra va aparte.
+        let windows = ClaudeUsageParser.windows(from: json, plan: credential.plan)
+        guard !windows.isEmpty else { throw ProviderError.badResponse(String(localized: "sin ventanas de uso")) }
 
         return ProviderUsage(provider: id, account: credential.accountLabel, plan: credential.plan,
-                             windows: windows, fetchedAt: Date())
+                             windows: windows, fetchedAt: Date(),
+                             credits: ClaudeUsageParser.credits(from: json))
     }
 
     func accountInfo(token: String) async -> AccountInfo? {

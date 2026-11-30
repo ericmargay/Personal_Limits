@@ -30,9 +30,9 @@
   <section class="hero">
     <div class="wrap hero-grid">
       <div>
-        <span class="eyebrow">Para quien vive en Claude Code y Codex</span>
+        <span class="eyebrow">Para quien vive en sus herramientas de IA</span>
         <h1>Sabe cuánto te queda.<br>Antes de que te frene.</h1>
-        <p class="lead">Personal Limits muestra los límites de sesión y semanales de <strong>Claude Code</strong> y <strong>Codex</strong> en tu iPhone, iPad y Apple Watch, con cuenta atrás hasta el reinicio. Sin cuentas, sin servidores intermedios. Y si quieres, lo ves brillar en tu escritorio.</p>
+        <p class="lead">Personal Limits muestra los límites de <strong>Claude Code</strong>, <strong>Codex</strong>, <strong>Cursor</strong>, <strong>Copilot</strong> y <strong>Grok</strong> en tu iPhone, iPad y Apple Watch, con cuenta atrás hasta el reinicio. Sin cuentas, sin servidores intermedios. Y si quieres, lo ves brillar en tu escritorio.</p>
         <div class="btn-row" id="descarga">
           <a class="btn primary soon" href="#faq">Próximamente en la App Store</a>
           <a class="btn" href="https://github.com/ericmargay/Personal_Limits">Código en GitHub</a>
@@ -56,8 +56,7 @@
             <div class="win"><div class="win-row"><b>Sesión</b><small>ventana de 5 h</small><span class="pct green">7%</span></div><div class="bar"><i class="green" style="width:7%"></i></div><div class="reset">↻ Se reinicia en 3 h y 59 min</div></div>
             <div class="win"><div class="win-row"><b>Semana</b><small>7 días</small><span class="pct red">93%</span></div><div class="bar"><i class="red" style="width:93%"></i></div><div class="reset">↻ Se reinicia en 4 días y 23 h</div></div>
           </div>
-          <div class="ad">anuncio</div>
-        </div></div>
+                  </div></div>
       </div>
     </div>
   </section>
@@ -69,7 +68,9 @@
       <div class="providers" style="margin-top:28px">
         <div class="provider"><span class="dot" style="background:var(--claude)"></span><div><h3>Claude Code</h3><p>Planes Pro y Max. Ventana de sesión (5 h), semanal y semanal por modelo cuando existe.</p></div></div>
         <div class="provider"><span class="dot" style="background:var(--codex)"></span><div><h3>Codex</h3><p>ChatGPT Plus, Pro y Team. Ventana de sesión y semanal, con el tipo de plan.</p></div></div>
-        <div class="provider"><span class="dot" style="background:var(--accent)"></span><div><h3>Más en camino</h3><p>La app está diseñada para añadir proveedores. Pide el tuyo en GitHub.</p></div></div>
+        <div class="provider"><span class="dot" style="background:#3373f2"></span><div><h3>Cursor</h3><p>Uso del plan en el ciclo de facturación y gasto bajo demanda.</p></div></div>
+        <div class="provider"><span class="dot" style="background:#8c5cee"></span><div><h3>GitHub Copilot</h3><p>Peticiones premium del mes (y chat y autocompletado en el plan gratuito).</p></div></div>
+        <div class="provider"><span class="dot" style="background:#737887"></span><div><h3>Grok</h3><p>Créditos del periodo de facturación de xAI.</p></div></div>
       </div>
     </div>
   </section>
@@ -164,14 +165,14 @@
         <div>
           <span class="eyebrow">Precio</span>
           <div class="big">Gratis</div>
-          <p class="muted">Sin suscripción, sin versión Pro, sin cuenta. Un banner discreto al pie de la pantalla principal mantiene el proyecto vivo. En el widget y en el Watch no hay anuncios.</p>
+          <p class="muted">Sin suscripción, sin cuenta y sin anuncios.</p>
         </div>
         <div>
           <ul class="check">
             <li>Todos los proveedores y todos los widgets incluidos.</li>
             <li>Apple Watch e iPad incluidos.</li>
             <li>Integración ESP32 incluida (el hardware es opcional).</li>
-            <li>Puedes rechazar los anuncios personalizados y seguir usando todo.</li>
+            <li>En español e inglés.</li>
           </ul>
         </div>
       </div>
@@ -187,11 +188,14 @@
           <thead><tr><th>Proveedor</th><th>Permisos (scopes) que pide la app</th><th>Lo que NO puede hacer</th></tr></thead>
           <tbody>
             <tr><td>Claude Code</td><td><code>user:profile</code> (el flujo exige solicitar <code>org:create_api_key</code>, pero Anthropic no lo concede)</td><td>Enviar prompts, crear claves API, gastar tu cuota</td></tr>
+            <tr><td>Cursor</td><td>Ninguno: sesión del CLI de Cursor aprobada en su web</td><td>Cambiar tu plan ni tus ajustes</td></tr>
+            <tr><td>GitHub Copilot</td><td><code>read:user</code> con el cliente de Copilot para editores</td><td>Acceder a tus repositorios</td></tr>
+            <tr><td>Grok</td><td><code>openid profile email offline_access grok-cli:access api:access</code></td><td>Crear claves API ni escribir en tu cuenta</td></tr>
             <tr><td>Codex</td><td><code>openid profile email offline_access api.connectors.read api.connectors.invoke</code></td><td>Chatear con tu cuenta ni cambiar nada en ella</td></tr>
           </tbody>
         </table>
       </div>
-      <p class="muted" style="margin-top:18px">Los anuncios los sirve Google AdMob. Puedes gestionar el consentimiento desde Ajustes de la app. Detalles completos en la <a href="privacy.html">política de privacidad</a>.</p>
+      <p class="muted" style="margin-top:18px">La app no muestra anuncios ni incluye SDK de terceros. Detalles completos en la <a href="privacy.html">política de privacidad</a>.</p>
     </div>
   </section>
 
@@ -204,7 +208,7 @@
       <details><summary>¿Funciona con claves API (pago por uso)?</summary><p>Todavía no. La app está pensada para los límites de las suscripciones (Pro/Max de Claude, Plus/Pro de ChatGPT).</p></details>
       <details><summary>¿Necesito el módulo ESP32?</summary><p>No, es totalmente opcional. La app funciona igual sin él. Si lo quieres, puedes montarlo con el firmware abierto o pedirlo ya montado en Etsy.</p></details>
       <details><summary>¿Está afiliada a Anthropic u OpenAI?</summary><p>No. Personal Limits es un proyecto independiente. Usa endpoints no documentados que los propios CLIs utilizan y que podrían cambiar sin aviso.</p></details>
-      <details><summary>¿Por qué anuncios y no una versión Pro?</summary><p>Porque queremos que todas las funciones estén disponibles para todo el mundo. Un banner en la pantalla principal cubre los costes; el widget y el Watch quedan limpios.</p></details>
+      <details><summary>¿Qué pasa si Anthropic u OpenAI bloquean el acceso o invalidan mi sesión?</summary><p>Puede ocurrir en cualquier momento y sin previo aviso: los endpoints no están garantizados para terceros. Si pasa, la app, el widget y el Apple Watch muestran el mismo aviso (por ejemplo "vuelve a iniciar sesión" o "no disponible") y publicamos la situación en la <a href="status.html">página de estado</a>. Buscaremos una alternativa, pero no podemos garantizar que el dato vuelva a estar disponible ni que sea igual de preciso. Mientras tanto, siempre puedes consultar <code>/usage</code> en Claude Code o Codex CLI.</p></details>
     </div>
   </section>
 </main>
@@ -217,6 +221,7 @@
         <a href="#caracteristicas">Características</a>
         <a href="#widgets">Widgets</a>
         <a href="#esp32">ESP32</a>
+        <a href="status.html">Estado</a>
         <a href="support.html">Soporte</a>
         <a href="privacy.html">Privacidad</a>
         <a href="terms.html">Términos</a>

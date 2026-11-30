@@ -3,14 +3,15 @@ import Observation
 import WatchConnectivity
 import WidgetKit
 
-/// Recibe las lecturas del iPhone y las guarda en el App Group del reloj para
-/// que la app y las complicaciones las lean.
+/// Recibe las lecturas y los avisos del iPhone y los guarda en el App Group del
+/// reloj para que la app y las complicaciones los lean.
 @MainActor
 @Observable
 final class WatchSessionManager: NSObject, WCSessionDelegate {
     static let shared = WatchSessionManager()
 
     private(set) var usages: [ProviderUsage] = []
+    private(set) var alerts: [ProviderAlert] = []
     private(set) var lastSync: Date?
     private(set) var isRefreshing = false
     private(set) var errorMessage: String?
@@ -27,8 +28,8 @@ final class WatchSessionManager: NSObject, WCSessionDelegate {
     }
 
     func reloadFromCache() {
-        let all = UsageCache.loadAll()
-        usages = ProviderID.allCases.compactMap { all[$0] }
+        usages = UsageCache.ordered()
+        alerts = AlertCenter.currentAlerts()
         lastSync = UsageCache.lastRefresh
     }
 
@@ -36,7 +37,7 @@ final class WatchSessionManager: NSObject, WCSessionDelegate {
     func requestRefresh() {
         let session = WCSession.default
         guard session.activationState == .activated, session.isReachable else {
-            errorMessage = "El iPhone no está alcanzable ahora mismo."
+            errorMessage = String(localized: "El iPhone no está alcanzable ahora mismo.")
             return
         }
         isRefreshing = true
@@ -57,10 +58,16 @@ final class WatchSessionManager: NSObject, WCSessionDelegate {
     private func apply(_ payload: [String: Any]) {
         guard let data = payload["usages"] as? Data,
               let received = try? JSONDecoder().decode([ProviderUsage].self, from: data) else { return }
-        for id in ProviderID.allCases where !received.contains(where: { $0.provider == id }) {
-            UsageCache.remove(id)
+        let receivedKeys = Set(received.map(\.key))
+        for key in UsageCache.loadAll().keys where !receivedKeys.contains(key) {
+            UsageCache.remove(key)
         }
         received.forEach { UsageCache.save($0) }
+        UsageCache.replaceErrors(messages: payload["errors"] as? [String: String] ?? [:],
+                                 kinds: payload["errorKinds"] as? [String: String] ?? [:])
+        if let status = payload["status"] as? Data {
+            StatusCache.save(status)
+        }
         if let sentAt = payload["sentAt"] as? Double {
             UsageCache.lastRefresh = Date(timeIntervalSince1970: sentAt)
         } else {

@@ -9,6 +9,9 @@ struct WatchDashboardView: View {
                 if session.usages.isEmpty {
                     ScrollView {
                         VStack(spacing: 10) {
+                            ForEach(session.alerts) { alert in
+                                WatchAlertView(alert: alert)
+                            }
                             Image(systemName: "iphone.and.arrow.forward")
                                 .font(.title2)
                                 .foregroundStyle(.secondary)
@@ -24,8 +27,16 @@ struct WatchDashboardView: View {
                     }
                 } else {
                     List {
+                        if !session.alerts.isEmpty {
+                            Section {
+                                ForEach(session.alerts) { alert in
+                                    WatchAlertView(alert: alert)
+                                }
+                            }
+                        }
                         ForEach(session.usages) { usage in
-                            WatchProviderSection(usage: usage)
+                            WatchProviderSection(usage: usage, title: session.usages.title(for: usage),
+                                                 alert: session.alerts.first(for: usage.key))
                         }
                         Section {
                             Button {
@@ -38,7 +49,7 @@ struct WatchDashboardView: View {
                                 }
                             }
                             if let last = session.lastSync {
-                                (Text("Sincronizado hace ") + Text(last, style: .relative))
+                                Text("Sincronizado hace \(last, style: .relative)")
                                     .font(.footnote)
                                     .foregroundStyle(.secondary)
                             }
@@ -54,8 +65,35 @@ struct WatchDashboardView: View {
     }
 }
 
+/// Aviso en el reloj: no puede iniciar sesión, remite al iPhone.
+struct WatchAlertView: View {
+    let alert: ProviderAlert
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 4) {
+            Label(alert.title, systemImage: alert.symbolName)
+                .font(.footnote.weight(.semibold))
+                .foregroundStyle(alert.tint)
+            if alert.needsSignIn {
+                Text("Vuelve a conectar desde Ajustes en el iPhone.")
+                    .font(.caption2)
+                    .foregroundStyle(.secondary)
+            } else if !alert.message.isEmpty {
+                Text(alert.message)
+                    .font(.caption2)
+                    .foregroundStyle(.secondary)
+                    .lineLimit(4)
+            }
+        }
+        .padding(.vertical, 2)
+    }
+}
+
 struct WatchProviderSection: View {
     let usage: ProviderUsage
+    /// "Claude" o "Claude · ana".
+    var title: String
+    var alert: ProviderAlert? = nil
 
     var body: some View {
         Section {
@@ -76,8 +114,15 @@ struct WatchProviderSection: View {
                 }
             }
         } header: {
-            Label(usage.provider.displayName, systemImage: usage.provider.symbolName)
-                .foregroundStyle(UsageStyle.tint(usage.provider))
+            HStack(spacing: 4) {
+                Label(title, systemImage: usage.provider.symbolName)
+                    .lineLimit(1)
+                    .foregroundStyle(UsageStyle.tint(usage.provider))
+                if let alert {
+                    Image(systemName: alert.symbolName)
+                        .foregroundStyle(alert.tint)
+                }
+            }
         }
     }
 }

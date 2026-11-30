@@ -24,4 +24,9 @@ enum AppConfig {
     static let deviceServiceType = "_limits._tcp"
 
     static let widgetKind = "PersonalLimitsWidget"
+
+    /// Estado remoto (docs/status.json en GitHub Pages). Permite avisar a todos
+    /// los usuarios en minutos si un proveedor bloquea el endpoint o exige volver
+    /// a iniciar sesión, sin esperar a una revisión de la App Store.
+    static let statusURL = URL(string: "https://ericmargay.github.io/Personal_Limits/status.json")!
 }

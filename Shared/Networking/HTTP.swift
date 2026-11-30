@@ -66,6 +66,36 @@ enum HTTP {
         return isoFractional.date(from: string) ?? iso.date(from: string)
     }
 
+    private static let dayOnly: DateFormatter = {
+        let f = DateFormatter()
+        f.locale = Locale(identifier: "en_US_POSIX")
+        f.timeZone = TimeZone(identifier: "UTC")
+        f.dateFormat = "yyyy-MM-dd"
+        return f
+    }()
+
+    /// ISO-8601 completo o solo fecha ("2026-10-01", como envía GitHub).
+    static func date(isoOrDay string: String?) -> Date? {
+        guard let string else { return nil }
+        return date(iso: string) ?? dayOnly.date(from: string)
+    }
+
+    /// Epoch en segundos o milisegundos.
+    static func date(epochSecondsOrMillis value: Double?) -> Date? {
+        guard let value, value > 0 else { return nil }
+        return Date(timeIntervalSince1970: value > 1e11 ? value / 1000 : value)
+    }
+
+    /// Cuerpo `application/x-www-form-urlencoded`.
+    static func formBody(_ fields: [String: String]) -> Data {
+        var allowed = CharacterSet.alphanumerics
+        allowed.insert(charactersIn: "-._~")
+        let pairs = fields.sorted { $0.key < $1.key }.map { key, value in
+            "\(key.addingPercentEncoding(withAllowedCharacters: allowed) ?? key)=\(value.addingPercentEncoding(withAllowedCharacters: allowed) ?? value)"
+        }
+        return Data(pairs.joined(separator: "&").utf8)
+    }
+
     static func date(epochSeconds: Double?) -> Date? {
         guard let epochSeconds, epochSeconds > 0 else { return nil }
         return Date(timeIntervalSince1970: epochSeconds)

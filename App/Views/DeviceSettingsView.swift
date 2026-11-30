@@ -107,7 +107,7 @@ struct DeviceSettingsView: View {
     private func test() {
         run {
             let reply = try await ESP32Client.status(host: host)
-            return "Respuesta del ESP32: \(reply)"
+            return String(localized: "Respuesta del ESP32: \(reply)")
         }
     }
 
@@ -116,7 +116,7 @@ struct DeviceSettingsView: View {
             try await ESP32Client.push(UsageCache.loadAll(), host: host)
             DeviceSettings.lastPushAt = Date()
             DeviceSettings.lastPushError = nil
-            return "Datos enviados correctamente."
+            return String(localized: "Datos enviados correctamente.")
         }
     }
 
@@ -132,7 +132,7 @@ struct DeviceSettingsView: View {
             do {
                 status = try await work()
             } catch {
-                status = "Error: \(error.localizedDescription)"
+                status = String(localized: "Error: \(error.localizedDescription)")
             }
         }
     }

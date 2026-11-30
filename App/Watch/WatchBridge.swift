@@ -1,7 +1,8 @@
 import Foundation
 import WatchConnectivity
 
-/// Envía la última lectura al Apple Watch y atiende sus peticiones de refresco.
+/// Envía la última lectura (y los avisos) al Apple Watch y atiende sus
+/// peticiones de refresco.
 ///
 /// El reloj no tiene los tokens (su llavero es independiente): siempre recibe
 /// los datos del iPhone. Se usa `updateApplicationContext` (la última gana,
@@ -11,6 +12,9 @@ final class WatchBridge: NSObject, WCSessionDelegate {
     static let shared = WatchBridge()
 
     static let usagesKey = "usages"
+    static let errorsKey = "errors"
+    static let errorKindsKey = "errorKinds"
+    static let statusKey = "status"
     static let sentAtKey = "sentAt"
 
     func activate() {
@@ -31,10 +35,19 @@ final class WatchBridge: NSObject, WCSessionDelegate {
     }
 
     static func payload() -> [String: Any] {
-        let all = UsageCache.loadAll()
-        let usages = ProviderID.allCases.compactMap { all[$0] }
-        let data = (try? JSONEncoder().encode(usages)) ?? Data()
-        return [usagesKey: data, sentAtKey: Date().timeIntervalSince1970]
+        // Cada lectura lleva su cuenta y su apodo; los errores van por cuenta.
+        let data = (try? JSONEncoder().encode(UsageCache.ordered())) ?? Data()
+        let errors = UsageCache.rawErrors()
+        var payload: [String: Any] = [
+            usagesKey: data,
+            errorsKey: errors.messages,
+            errorKindsKey: errors.kinds,
+            sentAtKey: Date().timeIntervalSince1970,
+        ]
+        if let status = StatusCache.rawData() {
+            payload[statusKey] = status
+        }
+        return payload
     }
 
     // MARK: WCSessionDelegate

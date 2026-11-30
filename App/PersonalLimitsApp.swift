@@ -3,7 +3,6 @@ import SwiftUI
 @main
 struct PersonalLimitsApp: App {
     @State private var store = UsageStore()
-    @State private var ads = AdsManager()
     @Environment(\.scenePhase) private var scenePhase
 
     init() {
@@ -16,8 +15,6 @@ struct PersonalLimitsApp: App {
         WindowGroup {
             DashboardView()
                 .environment(store)
-                .environment(ads)
-                .task { await ads.prepare() }
         }
         .onChange(of: scenePhase) { _, phase in
             switch phase {

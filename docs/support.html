@@ -17,6 +17,8 @@
   <p>Correo: <a href="mailto:CAMBIA-ESTE-CORREO@ejemplo.com">CAMBIA-ESTE-CORREO@ejemplo.com</a><br>
   Errores y sugerencias: <a href="https://github.com/ericmargay/Personal_Limits/issues">GitHub Issues</a></p>
 
+  <p>¿Un proveedor ha dejado de funcionar para todo el mundo? Míralo primero en la <a href="status.html">página de estado</a>.</p>
+
   <h2>Problemas habituales</h2>
   <details open><summary>"La sesión caducó. Vuelve a conectar el proveedor."</summary><p>El proveedor ha invalidado la sesión (por ejemplo tras cambiar la contraseña o pasar varias semanas sin usar la app). Ve a Ajustes → Proveedores → Conectar y vuelve a iniciar sesión.</p></details>
   <details><summary>El inicio de sesión de Codex falla con "puerto 1455 ocupado".</summary><p>OpenAI exige ese puerto exacto. Cierra otras apps que estén iniciando sesión en Codex y vuelve a intentarlo.</p></details>
@@ -24,7 +26,7 @@
   <details><summary>El Apple Watch dice "Conecta un proveedor en el iPhone".</summary><p>El reloj recibe los datos del iPhone. Abre la app en el iPhone una vez con los proveedores conectados y, en el reloj, pulsa "Pedir datos al iPhone".</p></details>
   <details><summary>El ESP32 no aparece en "Encontrados en la red".</summary><p>Asegúrate de que el iPhone y el ESP32 están en la misma Wi‑Fi y de que has aceptado el permiso de "Red local" para la app (Ajustes del iPhone → Personal Limits). También puedes escribir la IP o <code>limits.local</code> a mano.</p></details>
   <details><summary>Veo "Demasiadas consultas".</summary><p>El proveedor limita las lecturas. Espera unos minutos; la app no volverá a consultar hasta entonces.</p></details>
-  <details><summary>¿Cómo cambio mi consentimiento de anuncios?</summary><p>Ajustes → Privacidad y anuncios → Opciones de privacidad de anuncios (visible en el EEE, Reino Unido y Suiza). El permiso de seguimiento se gestiona en Ajustes del iPhone → Privacidad y seguridad → Seguimiento.</p></details>
+  <details><summary>¿Cómo conecto Copilot?</summary><p>Ajustes → Conectar en Copilot. La app muestra un código: cópialo, ábrelo en github.com/login/device, autoriza y vuelve a la app; se conectará sola.</p></details>
 
   <h2>Módulo ESP32</h2>
   <p>Si compraste el módulo montado, las instrucciones de conexión vienen en la caja. Para el firmware abierto, consulta la <a href="https://github.com/ericmargay/Personal_Limits/tree/master/firmware">documentación en GitHub</a>.</p>

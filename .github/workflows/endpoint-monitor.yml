@@ -1,0 +1,110 @@
+# Vigila los endpoints no oficiales de uso (Claude, Codex, Cursor, Copilot, Grok).
+# Si alguno desaparece o cambia de formato abre una issue mencionando al
+# mantenedor (llega por correo y a la app de GitHub) y marca la ejecución como
+# fallida. Cuando vuelve a funcionar, cierra la issue sola.
+#
+# Secretos opcionales (Settings › Secrets and variables › Actions) para comprobar
+# también el formato de la respuesta: CLAUDE_TOKEN, CODEX_TOKEN (+ CODEX_ACCOUNT_ID),
+# CURSOR_TOKEN (+ CURSOR_USER_ID), COPILOT_TOKEN, GROK_TOKEN.
+name: Endpoint monitor
+
+on:
+  schedule:
+    - cron: "17 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: endpoint-monitor
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Comprobar endpoints
+        env:
+          CLAUDE_TOKEN: ${{ secrets.CLAUDE_TOKEN }}
+          CODEX_TOKEN: ${{ secrets.CODEX_TOKEN }}
+          CODEX_ACCOUNT_ID: ${{ secrets.CODEX_ACCOUNT_ID }}
+          CURSOR_TOKEN: ${{ secrets.CURSOR_TOKEN }}
+          CURSOR_USER_ID: ${{ secrets.CURSOR_USER_ID }}
+          COPILOT_TOKEN: ${{ secrets.COPILOT_TOKEN }}
+          GROK_TOKEN: ${{ secrets.GROK_TOKEN }}
+        run: python3 scripts/endpoint_monitor.py --report endpoint-report.json
+
+      - name: Abrir o cerrar issues
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            const results = JSON.parse(fs.readFileSync('endpoint-report.json', 'utf8'));
+            const label = 'endpoint-monitor';
+            const maintainer = '@' + context.repo.owner;
+            const runURL = `${context.serverUrl}/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}`;
+
+            try {
+              await github.rest.issues.createLabel({ ...context.repo, name: label, color: 'd93f0b',
+                description: 'Avisos automáticos del monitor de endpoints' });
+            } catch (e) { /* ya existe */ }
+
+            const open = await github.paginate(github.rest.issues.listForRepo,
+              { ...context.repo, state: 'open', labels: label, per_page: 100 });
+
+            const titles = {
+              broken: (r) => `[monitor] ${r.name}: el endpoint de uso ha cambiado o dejó de funcionar`,
+              token: (r) => `[monitor] ${r.name}: el token del monitor caducó`,
+            };
+            let broken = false;
+
+            for (const r of results) {
+              for (const kind of Object.keys(titles)) {
+                const title = titles[kind](r);
+                const existing = open.find((i) => i.title === title);
+                const active = r.state === kind;
+                if (kind === 'broken' && active) broken = true;
+
+                if (active && !existing) {
+                  const body = [
+                    `${maintainer} el monitor detectó un problema con **${r.name}**.`,
+                    '',
+                    `- Endpoint: \`${r.url}\``,
+                    `- Código: \`${r.source}\``,
+                    `- Ejecución: ${runURL}`,
+                    '',
+                    '### Detalle',
+                    ...r.details.map((d) => `- ${d}`),
+                    '',
+                    kind === 'broken'
+                      ? [
+                          '### Qué hacer',
+                          `1. Marca el proveedor en \`docs/status.json\` (\`degraded\` o \`blocked\`, con \`title\`/\`message\` en \`es\` y \`en\`) para que la app, el widget y el reloj avisen a los usuarios.`,
+                          `2. Busca el endpoint o formato nuevo y actualiza \`${r.source}\`.`,
+                          '3. Publica la versión y vuelve a poner el proveedor en `ok`.',
+                          '',
+                          'Esta issue se cierra sola cuando el endpoint vuelva a responder como se espera.',
+                        ].join('\n')
+                      : `Renueva el secreto \`${r.provider.toUpperCase()}_TOKEN\` en Settings › Secrets and variables › Actions.`,
+                  ].join('\n');
+                  await github.rest.issues.create({ ...context.repo, title, body, labels: [label] });
+                  core.warning(`Issue abierta: ${title}`);
+                } else if (existing && r.state === 'ok') {
+                  await github.rest.issues.createComment({ ...context.repo, issue_number: existing.number,
+                    body: `Recuperado en ${runURL}.\n\n${r.details.map((d) => `- ${d}`).join('\n')}` });
+                  await github.rest.issues.update({ ...context.repo, issue_number: existing.number,
+                    state: 'closed', state_reason: 'completed' });
+                }
+              }
+            }
+
+            if (broken) core.setFailed('Al menos un endpoint está roto; revisa las issues abiertas.');

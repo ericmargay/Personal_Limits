@@ -7,6 +7,7 @@ enum StoreLinks {
     static let privacyPolicy = URL(string: "https://ericmargay.github.io/Personal_Limits/privacy.html")!
     static let terms = URL(string: "https://ericmargay.github.io/Personal_Limits/terms.html")!
     static let support = URL(string: "https://ericmargay.github.io/Personal_Limits/support.html")!
+    static let status = URL(string: "https://ericmargay.github.io/Personal_Limits/status.html")!
     static let firmware = URL(string: "https://github.com/ericmargay/Personal_Limits/tree/master/firmware")!
     /// Tienda Etsy con el módulo ESP32 montado. Cambia por la URL real de tu tienda.
     static let etsyShop = URL(string: "https://www.etsy.com/shop/PersonalLimits")!

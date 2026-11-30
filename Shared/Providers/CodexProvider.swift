@@ -10,7 +10,9 @@ struct CodexProvider: UsageProvider {
 
     static let usageURL = URL(string: "https://chatgpt.com/backend-api/wham/usage")!
 
-    let oauth = OAuthConfig(
+    var signInMethod: SignInMethod { .oauth(Self.oauthConfig) }
+
+    static let oauthConfig = OAuthConfig(
         clientID: "app_EMoamEEZ73f0CkXaXp7hrann",
         authorizeURL: "https://auth.openai.com/oauth/authorize",
         tokenURL: "https://auth.openai.com/oauth/token",
@@ -48,7 +50,7 @@ struct CodexProvider: UsageProvider {
         do {
             payload = try HTTP.decoder.decode(Payload.self, from: data)
         } catch {
-            throw ProviderError.badResponse("JSON de Codex no reconocido")
+            throw ProviderError.badResponse(String(localized: "JSON de Codex no reconocido"))
         }
 
         var windows: [UsageWindow] = []
@@ -58,7 +60,7 @@ struct CodexProvider: UsageProvider {
         if let window = Self.window(payload.rateLimit?.secondaryWindow, id: "secondary") {
             windows.append(window)
         }
-        guard !windows.isEmpty else { throw ProviderError.badResponse("sin ventanas de uso") }
+        guard !windows.isEmpty else { throw ProviderError.badResponse(String(localized: "sin ventanas de uso")) }
 
         let plan = payload.planType.map { $0.prefix(1).uppercased() + $0.dropFirst() } ?? credential.plan
         return ProviderUsage(provider: id, account: credential.accountLabel, plan: plan,
@@ -80,10 +82,10 @@ struct CodexProvider: UsageProvider {
 
     private static func describe(seconds: Double) -> (String, String?) {
         switch seconds {
-        case 0: return ("Uso", nil)
-        case ..<86_400: return ("Sesión", "ventana de \(Int(seconds / 3600)) h")
-        case ..<2_592_000: return ("Semana", "\(Int(seconds / 86_400)) días")
-        default: return ("Mes", "\(Int(seconds / 86_400)) días")
+        case 0: return (String(localized: "Uso"), nil)
+        case ..<86_400: return (String(localized: "Sesión"), String(localized: "ventana de \(Int(seconds / 3600)) h"))
+        case ..<2_592_000: return (String(localized: "Semana"), String(localized: "\(Int(seconds / 86_400)) días"))
+        default: return (String(localized: "Mes"), String(localized: "\(Int(seconds / 86_400)) días"))
         }
     }
 }

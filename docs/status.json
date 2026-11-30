@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "updatedAt": "2026-09-23T12:00:00Z",
+  "global": {
+    "state": "ok"
+  },
+  "providers": {
+    "claude": {
+      "state": "ok"
+    },
+    "codex": {
+      "state": "ok"
+    },
+    "cursor": {
+      "state": "ok"
+    },
+    "copilot": {
+      "state": "ok"
+    },
+    "grok": {
+      "state": "ok"
+    }
+  }
+}
