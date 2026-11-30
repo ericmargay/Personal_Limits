@@ -17,19 +17,63 @@ final class ProviderSignIn: NSObject, ASWebAuthenticationPresentationContextProv
         var errorDescription: String? {
             switch self {
             case .cannotPresent:
-                return "No se pudo abrir la página de inicio de sesión."
+                return String(localized: "No se pudo abrir la página de inicio de sesión.")
             case .stateMismatch:
-                return "La respuesta del proveedor no coincide con la petición. Inténtalo de nuevo."
+                return String(localized: "La respuesta del proveedor no coincide con la petición. Inténtalo de nuevo.")
             case .portBusy(let port):
-                return "El puerto \(port) está ocupado y este proveedor lo exige para iniciar sesión."
+                return String(localized: "El puerto \(port) está ocupado y este proveedor lo exige para iniciar sesión.")
             }
         }
     }
 
     private var session: ASWebAuthenticationSession?
 
-    func signIn(_ provider: any UsageProvider) async throws {
-        let config = provider.oauth
+    /// OAuth con loopback (Claude, Codex, Grok) o aprobación con sondeo (Cursor).
+    /// Copilot usa código de dispositivo y lo gestiona `UsageStore`.
+    ///
+    /// Devuelve la credencial sin guardarla: quien llama decide a qué cuenta
+    /// pertenece. Con `privateSession` el navegador no usa las cookies de Safari,
+    /// así se puede iniciar sesión con otra cuenta aunque ya haya una abierta.
+    func signIn(_ provider: any UsageProvider, privateSession: Bool) async throws -> Credential {
+        switch provider.signInMethod {
+        case .oauth(let config):
+            return try await signInOAuth(provider, config: config, privateSession: privateSession)
+        case .browserPoll:
+            guard let cursor = provider as? CursorProvider else { throw Failure.cannotPresent }
+            return try await signInCursor(cursor, privateSession: privateSession)
+        case .deviceCode:
+            throw Failure.cannotPresent
+        }
+    }
+
+    /// Abre la página de aprobación de Cursor y sondea en paralelo. Si el usuario
+    /// cierra la hoja se da un margen breve por si acababa de aprobar.
+    private func signInCursor(_ cursor: CursorProvider, privateSession: Bool) async throws -> Credential {
+        let pending = cursor.beginLogin()
+        let poll = Task { try await cursor.completeLogin(pending) }
+        let session = ASWebAuthenticationSession(url: pending.url, callbackURLScheme: "personallimits") { _, error in
+            guard error != nil else { return }
+            Task {
+                try? await Task.sleep(for: .seconds(5))
+                poll.cancel()
+            }
+        }
+        session.presentationContextProvider = self
+        session.prefersEphemeralWebBrowserSession = privateSession
+        self.session = session
+        guard session.start() else {
+            poll.cancel()
+            throw Failure.cannotPresent
+        }
+        defer {
+            session.cancel()
+            self.session = nil
+        }
+        return try await poll.value
+    }
+
+    private func signInOAuth(_ provider: any UsageProvider, config: OAuthConfig,
+                             privateSession: Bool) async throws -> Credential {
         let server = LoopbackServer()
         let port: UInt16
         do {
@@ -49,8 +93,9 @@ final class ProviderSignIn: NSObject, ASWebAuthenticationPresentationContextProv
             if let error { server.fail(error) }
         }
         session.presentationContextProvider = self
-        // Reutiliza las cookies de Safari: si ya hay sesión, basta con aprobar.
-        session.prefersEphemeralWebBrowserSession = false
+        // Normalmente reutiliza las cookies de Safari: si ya hay sesión, basta con
+        // aprobar. Para añadir otra cuenta se abre sin cookies.
+        session.prefersEphemeralWebBrowserSession = privateSession
         self.session = session
         guard session.start() else { throw Failure.cannotPresent }
         defer {
@@ -62,13 +107,12 @@ final class ProviderSignIn: NSObject, ASWebAuthenticationPresentationContextProv
         guard callback.state == request.state else { throw Failure.stateMismatch }
 
         var credential = try await OAuthClient.shared.exchange(code: callback.code, state: callback.state,
-                                                               request: request, config: config,
-                                                               provider: provider.id)
+                                                               request: request, config: config)
         if let info = await provider.accountInfo(token: credential.accessToken) {
             credential.accountLabel = info.label ?? credential.accountLabel
             credential.plan = info.plan ?? credential.plan
-            CredentialStore.save(credential, for: provider.id)
         }
+        return credential
     }
 
     /// Cerrar la hoja no merece una alerta.

@@ -1,50 +1,62 @@
 import Foundation
 import WidgetKit
 
-/// Orquesta una actualización completa: lee todos los proveedores conectados,
-/// guarda en la caché compartida, avisa al widget y envía al ESP32.
+/// Orquesta una actualización completa: estado remoto + todas las cuentas
+/// conectadas, guarda en la caché compartida, avisa al widget y envía al ESP32.
 enum UsageRefresher {
     struct Outcome: Sendable {
-        var usages: [ProviderID: ProviderUsage]
-        var errors: [ProviderID: String]
+        var usages: [AccountKey: ProviderUsage]
+        var errors: [AccountKey: String]
     }
 
     @discardableResult
     static func refreshAll(allowTokenRefresh: Bool, reloadWidgets: Bool = true) async -> Outcome {
-        let providers = ProviderRegistry.all.filter { CredentialStore.isConnected($0.id) }
+        async let statusRefresh: Void = StatusService.refresh()
+
+        let accounts = CredentialStore.accounts
         var outcome = Outcome(usages: UsageCache.loadAll(), errors: [:])
 
-        // Olvida lecturas de proveedores ya desconectados.
-        for id in outcome.usages.keys where !providers.contains(where: { $0.id == id }) {
-            outcome.usages[id] = nil
-            UsageCache.remove(id)
+        // Olvida lecturas de cuentas ya desconectadas.
+        for key in outcome.usages.keys where !accounts.contains(key) {
+            outcome.usages[key] = nil
+            UsageCache.remove(key)
         }
 
-        await withTaskGroup(of: (ProviderID, Result<ProviderUsage, Error>).self) { group in
-            for provider in providers {
+        var fresh: [ProviderUsage] = []
+        await withTaskGroup(of: (AccountKey, Result<ProviderUsage, Error>).self) { group in
+            for account in accounts {
+                let provider = ProviderRegistry.provider(for: account.provider)
                 group.addTask {
                     do {
-                        return (provider.id, .success(try await provider.fetchUsage(allowTokenRefresh: allowTokenRefresh)))
+                        return (account, .success(try await provider.fetchUsage(account: account,
+                                                                                 allowTokenRefresh: allowTokenRefresh)))
                     } catch {
-                        return (provider.id, .failure(error))
+                        return (account, .failure(error))
                     }
                 }
             }
-            for await (id, result) in group {
+            for await (account, result) in group {
                 switch result {
                 case .success(let usage):
                     UsageCache.save(usage)
-                    UsageCache.setError(nil, for: id)
-                    outcome.usages[id] = usage
+                    UsageCache.setError(nil, for: account)
+                    outcome.usages[account] = usage
+                    fresh.append(usage)
                 case .failure(let error):
                     let message = error.localizedDescription
-                    UsageCache.setError(message, for: id)
-                    outcome.errors[id] = message
+                    let kind = (error as? ProviderError)?.alertKind ?? "error"
+                    UsageCache.setError(message, kind: kind, for: account)
+                    outcome.errors[account] = message
                 }
             }
         }
+        // Solo lecturas recién obtenidas: lo que venía de la caché ya está guardado.
+        UsageHistory.record(fresh)
 
+        _ = await statusRefresh
         UsageCache.lastRefresh = Date()
+        UsageCache.language = UsageCache.currentLanguage
+        await AlertNotifier.notifyNewAlerts(connected: accounts)
 
         if DeviceSettings.isEnabled, !outcome.usages.isEmpty {
             await pushToDevice(outcome.usages)
@@ -55,7 +67,7 @@ enum UsageRefresher {
         return outcome
     }
 
-    static func pushToDevice(_ usages: [ProviderID: ProviderUsage]) async {
+    static func pushToDevice(_ usages: [AccountKey: ProviderUsage]) async {
         do {
             try await ESP32Client.push(usages, host: DeviceSettings.host)
             DeviceSettings.lastPushAt = Date()

@@ -2,6 +2,8 @@ import SwiftUI
 
 struct WindowGaugeView: View {
     let window: UsageWindow
+    /// Cuánto subió en las últimas 24 h (historial), si se sabe.
+    var trend: Double? = nil
 
     private var color: Color { UsageStyle.color(forPercent: window.percent) }
 
@@ -32,6 +34,12 @@ struct WindowGaugeView: View {
                     }
                 } else {
                     Text("Sin fecha de reinicio")
+                }
+                if let trend, trend >= 0.5 {
+                    Spacer(minLength: 8)
+                    Image(systemName: "chart.line.uptrend.xyaxis")
+                    Text("\(HistoryFormat.delta(trend)) en 24 h")
+                        .monospacedDigit()
                 }
             }
             .font(.caption)

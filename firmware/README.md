@@ -37,6 +37,13 @@ añade un conversor de nivel (74AHCT125) o alimenta la tira a ~4,3 V.
 {"codex",  1, 12, 4}  // Codex,  semana,                  LEDs 12-15
 ```
 
+Si conectas varias cuentas de un proveedor en la app, la primera se sigue enviando
+con el id del proveedor (`claude`), así que la configuración no cambia. Las demás
+llegan con su propio id (`claude.0abc123`, se ve en `GET /status`) y puedes darles
+un segmento igual que a cualquier proveedor, por ejemplo
+`{"claude.0abc123", 0, 16, 4}`. Si hay más entradas que `MAX_PROVIDERS`, se
+descartan las cuentas adicionales.
+
 Cada segmento se llena proporcionalmente al porcentaje (verde → amarillo →
 naranja → rojo). Con `SHOW_REMAINING true` se invierte: los LEDs muestran lo
 que te queda. Sin datos la tira respira en azul; si los datos tienen más de

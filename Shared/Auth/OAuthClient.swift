@@ -12,6 +12,14 @@ struct OAuthConfig: Sendable {
     var callbackPath: String
     var extraAuthorizeParams: [String: String]
     var exchangeHeaders: [String: String]
+    /// `true` = application/x-www-form-urlencoded (OAuth estándar, p. ej. xAI);
+    /// `false` = JSON, como esperan Anthropic y OpenAI.
+    var formEncodedTokenRequests: Bool = false
+    /// Host del redirect tal como lo registró el proveedor: `localhost` (Claude,
+    /// Codex) o `127.0.0.1` (xAI). El listener siempre escucha en 127.0.0.1.
+    var redirectHost: String = "localhost"
+    /// Añade un `nonce` OIDC aleatorio a la autorización (xAI lo espera).
+    var sendsNonce: Bool = false
 }
 
 /// Un intento de autorización en curso.
@@ -52,7 +60,7 @@ actor OAuthClient {
         let verifier = randomString()
         let state = randomString()
         let challenge = base64URL(Data(SHA256.hash(data: Data(verifier.utf8))))
-        let redirectURI = "http://localhost:\(port)\(config.callbackPath)"
+        let redirectURI = "http://\(config.redirectHost):\(port)\(config.callbackPath)"
 
         var components = URLComponents(string: config.authorizeURL)!
         var items = [
@@ -64,6 +72,9 @@ actor OAuthClient {
             URLQueryItem(name: "code_challenge_method", value: "S256"),
             URLQueryItem(name: "state", value: state),
         ]
+        if config.sendsNonce {
+            items.append(URLQueryItem(name: "nonce", value: randomString()))
+        }
         for (name, value) in config.extraAuthorizeParams.sorted(by: { $0.key < $1.key }) {
             items.append(URLQueryItem(name: name, value: value))
         }
@@ -75,11 +86,11 @@ actor OAuthClient {
 
     // MARK: Intercambio y renovación
 
-    /// Cambia el código por tokens y los guarda.
-    @discardableResult
+    /// Cambia el código por tokens. No los guarda: hasta saber de qué cuenta
+    /// son no se puede decidir en qué hueco van (ver `AccountResolver`).
     func exchange(code: String, state: String, request: AuthorizationRequest,
-                  config: OAuthConfig, provider: ProviderID) async throws -> Credential {
-        let credential = try await postToken([
+                  config: OAuthConfig) async throws -> Credential {
+        try await postToken([
             "grant_type": "authorization_code",
             "code": code,
             "redirect_uri": request.redirectURI,
@@ -87,18 +98,16 @@ actor OAuthClient {
             "code_verifier": request.verifier,
             "state": state,
         ], config: config, headers: config.exchangeHeaders, existing: nil)
-        CredentialStore.save(credential, for: provider)
-        return credential
     }
 
     /// Devuelve un access token válido, renovándolo antes si caducó.
-    func validAccessToken(provider: ProviderID, config: OAuthConfig,
+    func validAccessToken(account: AccountKey, config: OAuthConfig,
                           allowRefresh: Bool) async throws -> String {
-        guard let credential = CredentialStore.load(provider) else { throw ProviderError.notConnected }
+        guard let credential = CredentialStore.load(account) else { throw ProviderError.notConnected }
         guard credential.isExpired else { return credential.accessToken }
         if credential.source == .manual { throw ProviderError.manualTokenExpired }
         guard allowRefresh, credential.canRefresh else { throw ProviderError.sessionExpired }
-        return try await refresh(provider: provider, config: config, replacing: credential.accessToken).accessToken
+        return try await refresh(account: account, config: config, replacing: credential.accessToken).accessToken
     }
 
     /// Renueva el par de tokens y persiste el refresh token rotado.
@@ -107,9 +116,9 @@ actor OAuthClient {
     /// obtener el bloqueo el llavero ya contiene otro distinto, es que el otro
     /// proceso acaba de renovar y se devuelve ese sin tocar nada.
     @discardableResult
-    func refresh(provider: ProviderID, config: OAuthConfig, replacing staleToken: String) async throws -> Credential {
+    func refresh(account: AccountKey, config: OAuthConfig, replacing staleToken: String) async throws -> Credential {
         try await withCrossProcessLock {
-            guard let existing = CredentialStore.load(provider) else { throw ProviderError.notConnected }
+            guard let existing = CredentialStore.load(account) else { throw ProviderError.notConnected }
             if existing.accessToken != staleToken { return existing }
             if existing.source == .manual { throw ProviderError.manualTokenExpired }
             guard existing.canRefresh, let refreshToken = existing.refreshToken else {
@@ -127,12 +136,12 @@ actor OAuthClient {
             }
             do {
                 let renewed = try await postToken(body, config: config, headers: [:], existing: existing)
-                CredentialStore.save(renewed, for: provider)
+                CredentialStore.save(renewed, for: account)
                 return renewed
             } catch ProviderError.unauthorized {
                 // Con el bloqueo en mano nadie más ha podido rotar el token: la
                 // cadena está realmente muerta (caducada o revocada).
-                CredentialStore.clear(provider)
+                CredentialStore.clear(account)
                 throw ProviderError.sessionExpired
             }
         }
@@ -157,7 +166,7 @@ actor OAuthClient {
         var attempts = 0
         while flock(fd, LOCK_EX | LOCK_NB) != 0 {
             attempts += 1
-            if attempts > 100 { throw ProviderError.network("otra renovación de sesión en curso") }
+            if attempts > 100 { throw ProviderError.network(String(localized: "otra renovación de sesión en curso")) }
             try await Task.sleep(for: .milliseconds(100))
         }
         return try await body()
@@ -169,9 +178,14 @@ actor OAuthClient {
                            headers: [String: String], existing: Credential?) async throws -> Credential {
         var request = URLRequest(url: URL(string: config.tokenURL)!)
         request.httpMethod = "POST"
-        request.setValue("application/json", forHTTPHeaderField: "Content-Type")
         for (key, value) in headers { request.setValue(value, forHTTPHeaderField: key) }
-        request.httpBody = try JSONSerialization.data(withJSONObject: body)
+        if config.formEncodedTokenRequests {
+            request.setValue("application/x-www-form-urlencoded", forHTTPHeaderField: "Content-Type")
+            request.httpBody = HTTP.formBody(body.mapValues { "\($0)" })
+        } else {
+            request.setValue("application/json", forHTTPHeaderField: "Content-Type")
+            request.httpBody = try JSONSerialization.data(withJSONObject: body)
+        }
 
         let (data, http) = try await HTTP.data(for: request)
         let obj = (try? JSONSerialization.jsonObject(with: data)) as? [String: Any]

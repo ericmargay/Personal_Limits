@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Estado del servicio — Personal Limits</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .status-card { display: flex; gap: 14px; align-items: flex-start; background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 18px; margin-bottom: 12px; }
+    .status-dot { width: 14px; height: 14px; border-radius: 50%; margin-top: 6px; flex: none; background: var(--muted); }
+    .status-dot.ok { background: var(--green); } .status-dot.info { background: var(--accent); }
+    .status-dot.degraded { background: var(--yellow); } .status-dot.reauth { background: var(--orange); } .status-dot.blocked { background: var(--red); }
+    .status-card h3 { margin: 0 0 4px; } .status-card p { margin: 0; color: var(--muted); }
+    .badge { display: inline-block; font-size: .72rem; font-weight: 700; padding: 3px 8px; border-radius: 999px; background: rgba(255,255,255,.08); margin-left: 8px; vertical-align: middle; }
+  </style>
+</head>
+<body>
+<header><div class="wrap nav"><a class="brand" href="./"><span class="logo"></span>Personal Limits</a><nav class="nav-links"><a href="support.html">Soporte</a><a href="privacy.html">Privacidad</a></nav></div></header>
+
+<main class="doc">
+  <h1>Estado del servicio</h1>
+  <p class="updated" id="updated">Cargando…</p>
+
+  <div id="status"></div>
+
+  <div class="callout">
+    Personal Limits lee los límites a través de endpoints que Anthropic y OpenAI no documentan ni garantizan. Si alguno los restringe o invalida las sesiones, lo reflejamos aquí y la app, el widget y el Apple Watch muestran el mismo aviso. Buscaremos alternativas, pero no podemos garantizar que el dato vuelva a estar disponible ni que sea igual de preciso.
+  </div>
+
+  <h2>Qué significa cada estado</h2>
+  <ul>
+    <li><strong>Operativo</strong>: la app lee los límites con normalidad.</li>
+    <li><strong>Aviso</strong>: información sin impacto en el funcionamiento.</li>
+    <li><strong>Datos poco fiables</strong>: el proveedor cambió su respuesta; los porcentajes pueden no ser correctos hasta que actualicemos la app.</li>
+    <li><strong>Vuelve a iniciar sesión</strong>: el proveedor invalidó las sesiones. Abre la app en el iPhone → Ajustes → Conectar.</li>
+    <li><strong>No disponible</strong>: el proveedor cerró el acceso. No hace falta que vuelvas a iniciar sesión; te avisaremos si hay alternativa.</li>
+  </ul>
+</main>
+
+<footer><div class="wrap"><div class="foot-links"><a href="./">Inicio</a><a href="support.html">Soporte</a><a href="privacy.html">Privacidad</a><a href="terms.html">Términos</a></div><p class="legal">© 2026 Personal Limits.</p></div></footer>
+
+<script>
+  const LABELS = { ok: "Operativo", info: "Aviso", degraded: "Datos poco fiables", reauth: "Vuelve a iniciar sesión", blocked: "No disponible" };
+  const NAMES = { claude: "Claude (Anthropic)", codex: "Codex (OpenAI)", cursor: "Cursor (Anysphere)", copilot: "GitHub Copilot", grok: "Grok (xAI)" };
+  // title/message pueden ser texto o { "es": "…", "en": "…" }.
+  function text(value) {
+    if (!value || typeof value === "string") return value;
+    const langs = [...navigator.languages.map(l => l.slice(0, 2).toLowerCase()), "es", "en"];
+    return langs.map(l => value[l]).find(Boolean) || Object.values(value)[0];
+  }
+  function card(name, notice) {
+    const state = (notice && notice.state || "ok").toLowerCase();
+    const label = LABELS[state] || "Aviso";
+    const title = (notice && text(notice.title)) || name;
+    const message = (notice && text(notice.message)) || (state === "ok" ? "Sin incidencias." : "");
+    const link = notice && notice.url ? ` <a href="${notice.url}">Más información</a>` : "";
+    return `<div class="status-card"><span class="status-dot ${state}"></span><div><h3>${title}<span class="badge">${label}</span></h3><p>${message}${link}</p></div></div>`;
+  }
+  fetch("status.json?t=" + Date.now(), { cache: "no-store" })
+    .then(r => r.json())
+    .then(s => {
+      const out = [];
+      if (s.global && s.global.state && s.global.state !== "ok") out.push(card("Personal Limits", s.global));
+      for (const id of Object.keys(NAMES)) out.push(card(NAMES[id], (s.providers || {})[id]));
+      document.getElementById("status").innerHTML = out.join("");
+      document.getElementById("updated").textContent = s.updatedAt ? "Actualizado: " + new Date(s.updatedAt).toLocaleString("es") : "";
+    })
+    .catch(() => { document.getElementById("updated").textContent = "No se pudo cargar el estado."; });
+</script>
+</body>
+</html>

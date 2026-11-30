@@ -22,9 +22,9 @@ final class LoopbackServer: @unchecked Sendable {
         var errorDescription: String? {
             switch self {
             case .cannotBind:
-                return "No se pudo abrir un puerto local para completar el inicio de sesión."
+                return String(localized: "No se pudo abrir un puerto local para completar el inicio de sesión.")
             case .providerDeclined(let detail):
-                return "El proveedor rechazó el inicio de sesión: \(detail)"
+                return String(localized: "El proveedor rechazó el inicio de sesión: \(detail)")
             }
         }
     }
@@ -185,15 +185,15 @@ final class LoopbackServer: @unchecked Sendable {
         })
     }
 
-    private static let successPage = """
-    <!doctype html><meta name=viewport content="width=device-width,initial-scale=1">
-    <body style="font:-apple-system-body;padding:3rem;text-align:center">
-    <h2>Sesión iniciada</h2><p>Ya puedes volver a Personal Limits.</p></body>
-    """
+    private static var successPage: String { page(title: String(localized: "Sesión iniciada"), body: String(localized: "Ya puedes volver a Personal Limits.")) }
+    private static var errorPage: String { page(title: String(localized: "No se pudo iniciar sesión"), body: String(localized: "Vuelve a la app e inténtalo de nuevo.")) }
 
-    private static let errorPage = """
-    <!doctype html><meta name=viewport content="width=device-width,initial-scale=1">
-    <body style="font:-apple-system-body;padding:3rem;text-align:center">
-    <h2>No se pudo iniciar sesión</h2><p>Vuelve a la app e inténtalo de nuevo.</p></body>
-    """
+    private static func page(title: String, body: String) -> String {
+        """
+        <!doctype html><meta name=viewport content="width=device-width,initial-scale=1">
+        <body style="font:-apple-system-body;padding:3rem;text-align:center">
+        <h2>\(title)</h2><p>\(body)</p></body>
+        """
+    }
+
 }

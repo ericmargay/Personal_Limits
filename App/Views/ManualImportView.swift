@@ -8,13 +8,7 @@ struct ManualImportView: View {
     @State private var isWorking = false
     @State private var message: String?
 
-    private let help = """
-    Acepta:
-    • Claude: el contenido de ~/.claude/.credentials.json o solo el accessToken (sk-ant-oat01-…). Caduca en ~8 h.
-    • Codex: el contenido de ~/.codex/auth.json.
-
-    Los tokens pegados no se renuevan desde el iPhone para no invalidar los del Mac. Para uso continuo, mejor "Conectar" con inicio de sesión.
-    """
+    private let help: LocalizedStringKey = "Acepta:\n• Claude: el contenido de ~/.claude/.credentials.json o solo el accessToken (sk-ant-oat01-…). Caduca en ~8 h.\n• Codex: el contenido de ~/.codex/auth.json.\n\nLos tokens pegados no se renuevan desde el iPhone para no invalidar los del Mac. Para uso continuo, mejor \"Conectar\" con inicio de sesión."
 
     var body: some View {
         NavigationStack {
@@ -64,10 +58,9 @@ struct ManualImportView: View {
             defer { isWorking = false }
             do {
                 let imported = try CredentialImporter.parse(text)
-                CredentialStore.save(imported.credential, for: imported.provider)
-                await store.refresh()
-                if let error = UsageCache.errors()[imported.provider] {
-                    store.disconnect(imported.provider)
+                // Si el token es de una cuenta ya conectada la actualiza; si no,
+                // la añade como cuenta nueva. Si falla, todo queda como estaba.
+                if let error = await store.importCredential(imported.credential, provider: imported.provider) {
                     message = error
                 } else {
                     dismiss()
