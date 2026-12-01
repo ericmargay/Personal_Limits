@@ -17,3 +17,6 @@ Package.resolved
 
 # Firmware: credenciales Wi‑Fi locales (copia config.example.h -> config.h)
 firmware/esp32_limits/config.h
+
+# Configuración local de cada desarrollador (equipo de firma, identificadores)
+Config/Local.xcconfig

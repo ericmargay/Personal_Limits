@@ -1,12 +1,21 @@
 import Foundation
 
-/// Identificadores compartidos por la app y el widget.
-/// Deben coincidir con `project.yml` y con ambos ficheros `.entitlements`.
+/// Identificadores compartidos por la app, el widget y el reloj.
+///
+/// El App Group no está escrito aquí: sale de `PL_APP_GROUP` en
+/// Config/*.xcconfig, que llega a cada target por la clave `PLAppGroup` de su
+/// Info.plist (y a los `.entitlements` por la misma variable). Así cualquiera
+/// puede compilar con sus propios identificadores sin tocar el código.
 enum AppConfig {
-    static let bundleID = "com.ericmargay.personallimits"
-
-    /// App Group: comparte la caché de uso (UserDefaults) entre app y widget.
-    static let appGroup = "group.com.ericmargay.personallimits"
+    /// App Group: comparte la caché de uso, el historial y los tokens entre
+    /// app y widget.
+    static let appGroup: String = {
+        if let group = Bundle.main.object(forInfoDictionaryKey: "PLAppGroup") as? String,
+           !group.isEmpty, !group.contains("$(") {
+            return group
+        }
+        return "group.com.example.personallimits"
+    }()
 
     /// Un App Group también sirve como grupo de acceso al llavero sin prefijo de
     /// Team ID, así que app y widget comparten tokens solo con el entitlement de
@@ -14,7 +23,9 @@ enum AppConfig {
     static let keychainAccessGroup = appGroup
     static let keychainService = "PersonalLimits"
 
-    static let backgroundRefreshTaskID = "com.ericmargay.personallimits.refresh"
+    /// Debe coincidir con `BGTaskSchedulerPermittedIdentifiers` del Info.plist
+    /// de la app, que también se deriva del identificador.
+    static let backgroundRefreshTaskID = (Bundle.main.bundleIdentifier ?? "personallimits") + ".refresh"
 
     /// Varios hosts de tokens están detrás de Cloudflare y responden 403 a
     /// clientes sin User-Agent reconocible.

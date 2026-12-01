@@ -67,8 +67,13 @@ header {
 .btn.primary { background: var(--text); color: #0b0d14; border-color: transparent; }
 .btn.primary:hover { background: #fff; }
 .btn.soon { opacity: .75; cursor: default; }
-.btn.etsy { background: #f1641e; color: #fff; border-color: transparent; }
-.btn.etsy:hover { background: #ff7a3c; }
+.btn.coffee { background: #ffdd00; color: #0b0d14; border-color: transparent; font-weight: 600; }
+.btn.coffee:hover { background: #ffe540; }
+.btn.paypal { background: #0070ba; color: #fff; border-color: transparent; font-weight: 600; }
+.btn.paypal:hover { background: #0a84d6; }
+.support { text-align: center; }
+.support .lead { margin-left: auto; margin-right: auto; }
+.support .btn-row { justify-content: center; }
 .btn-row { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 24px; }
 
 /* Hero */

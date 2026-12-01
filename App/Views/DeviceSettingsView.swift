@@ -80,21 +80,13 @@ struct DeviceSettingsView: View {
             }
 
             Section {
-                VStack(alignment: .leading, spacing: 8) {
-                    Text("¿Prefieres uno ya montado?")
-                        .font(.headline)
-                    Text("ESP32 + anillo de 16 NeoPixels + carcasa, con el firmware cargado. Lo enchufas, le das tu Wi‑Fi y aparece aquí arriba automáticamente.")
-                        .font(.footnote)
-                        .foregroundStyle(.secondary)
-                }
-                Link(destination: StoreLinks.etsyShop) {
-                    Label("Ver el módulo en Etsy", systemImage: "bag")
-                }
                 Link(destination: StoreLinks.firmware) {
                     Label("Montarlo tú mismo (firmware en GitHub)", systemImage: "wrench.and.screwdriver")
                 }
             } header: {
-                Text("Módulo listo para usar")
+                Text("Montar el módulo")
+            } footer: {
+                Text("Un ESP32 y un anillo de 16 NeoPixels. El firmware es abierto: lo cargas, le das tu Wi‑Fi y aparece aquí arriba automáticamente.")
             }
         }
         .navigationTitle("ESP32")

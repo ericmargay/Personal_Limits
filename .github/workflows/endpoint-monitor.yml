@@ -23,6 +23,8 @@ concurrency:
 
 jobs:
   check:
+    # Solo en el repositorio original: en un fork no hay secretos y no debe abrir issues.
+    if: github.repository == 'ericmargay/Personal_Limits'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
