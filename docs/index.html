@@ -277,5 +277,22 @@
   </div>
 </footer>
 
+<!-- Donación siempre visible (botón flotante). -->
+<details class="donate-fab" id="donar">
+  <summary aria-label="Apoyar el proyecto con una donación"><span aria-hidden="true">☕</span><span class="long">Invítame a un café</span><span class="short">Apoyar</span></summary>
+  <div class="donate-menu" role="group" aria-label="Formas de donar">
+    <p><strong>Personal Limits es gratis.</strong> Si te es útil, ayúdame a mantenerlo al día:</p>
+    <a class="btn coffee" href="https://buymeacoffee.com/ericmargayv" target="_blank" rel="noopener">☕ Buy Me a Coffee</a>
+    <a class="btn paypal" href="https://paypal.me/ericmargay" target="_blank" rel="noopener">Donar con PayPal</a>
+  </div>
+</details>
+<script>
+  // Se cierra al tocar fuera o con Escape.
+  (() => {
+    const fab = document.getElementById('donar');
+    document.addEventListener('click', (e) => { if (fab.open && !fab.contains(e.target)) fab.open = false; });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') fab.open = false; });
+  })();
+</script>
 </body>
 </html>

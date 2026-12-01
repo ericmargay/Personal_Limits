@@ -206,3 +206,27 @@ footer { border-top: 1px solid var(--border); padding: 40px 0 60px; color: var(-
 .btn-row.center { justify-content: center; }
 .doc [id] { scroll-margin-top: 90px; }
 @media (max-width: 520px) { .manual pre code { font-size: .8rem; } }
+
+/* Botón flotante de donación: siempre visible, abajo a la derecha. */
+.donate-fab { position: fixed; right: 20px; bottom: calc(20px + env(safe-area-inset-bottom, 0px)); z-index: 50;
+  border: 0; background: none; padding: 0; margin: 0; }
+.donate-fab summary { display: inline-flex; justify-content: flex-start; gap: 8px; padding: 12px 20px; border-radius: 999px;
+  background: #ffdd00; color: #0b0d14; font-weight: 750; box-shadow: 0 10px 30px rgba(0,0,0,.5), 0 0 0 1px rgba(0,0,0,.15);
+  transition: transform .15s ease; user-select: none; -webkit-user-select: none; }
+.donate-fab summary:hover { transform: translateY(-2px); }
+.donate-fab summary::-webkit-details-marker { display: none; }
+.donate-fab summary::after, .donate-fab[open] summary::after { content: none; }
+.donate-fab .short { display: none; }
+.donate-menu { position: absolute; right: 0; bottom: calc(100% + 12px); width: 290px; display: flex; flex-direction: column; gap: 10px;
+  background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 16px; box-shadow: 0 20px 50px rgba(0,0,0,.55); }
+.donate-menu p { margin: 0 0 4px; color: var(--muted); font-size: .92rem; }
+.donate-menu strong { color: var(--text); }
+.donate-menu .btn { justify-content: center; text-align: center; }
+body:has(.donate-fab) footer { padding-bottom: 110px; }
+@media (max-width: 520px) {
+  .donate-fab { right: 14px; bottom: calc(14px + env(safe-area-inset-bottom, 0px)); }
+  .donate-fab summary { padding: 11px 16px; }
+  .donate-fab .long { display: none; }
+  .donate-fab .short { display: inline; }
+  .donate-menu { width: min(290px, calc(100vw - 28px)); }
+}
