@@ -221,6 +221,7 @@
 		5E64DE3BD86A9D4ECBB3648B /* UsageHistory.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UsageHistory.swift; sourceTree = "<group>"; };
 		65F78701ED1AC312E36B846E /* JWT.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JWT.swift; sourceTree = "<group>"; };
 		6A693093E7DD5DD7981F7BFA /* PersonalLimitsWatchWidget.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = PersonalLimitsWatchWidget.entitlements; sourceTree = "<group>"; };
+		6A6C0B7BD8FD43EDCF7ADCC0 /* Base.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Base.xcconfig; sourceTree = "<group>"; };
 		6AAF8169697E10C6F396C830 /* PersonalLimitsApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PersonalLimitsApp.swift; sourceTree = "<group>"; };
 		6DF2D60877F3869D1899AFEC /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		6E62196C0A23489D071984E3 /* OAuthClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OAuthClient.swift; sourceTree = "<group>"; };
@@ -235,23 +236,23 @@
 		9A94848933C0119F17D1448A /* LimitsWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LimitsWidget.swift; sourceTree = "<group>"; };
 		9ADE5555320C6C3AF9DEBBAA /* ClaudeUsageParser.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClaudeUsageParser.swift; sourceTree = "<group>"; };
 		9C3C66474117DCF279A5EF1C /* HistoryFormat.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HistoryFormat.swift; sourceTree = "<group>"; };
-		A6282F96148D89FD9DD8C853 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		A6282F96148D89FD9DD8C853 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		A8BAD3682FEC7373DC652FBD /* UsageProvider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UsageProvider.swift; sourceTree = "<group>"; };
 		AA027D043D6A255EDEC8B631 /* LogoWordmark.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LogoWordmark.swift; sourceTree = "<group>"; };
 		B1D276530221CA36D9E74580 /* ESP32Client.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ESP32Client.swift; sourceTree = "<group>"; };
-		B4B2DD37E08128022EB2BA81 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		B4B2DD37E08128022EB2BA81 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		B8760F8F3A59B5751730F6E6 /* CredentialStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CredentialStore.swift; sourceTree = "<group>"; };
 		B974EBE9771B6DDB2D09434F /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
 		BC0798749AB4C65A0E36648B /* UsageStyle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UsageStyle.swift; sourceTree = "<group>"; };
 		BCABDC34B94109074AE85B0D /* AlertBannerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AlertBannerView.swift; sourceTree = "<group>"; };
 		BD248B71A6E14055ADD2CF15 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		BDFA1672903CE9444D09E4FA /* DeviceSettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeviceSettingsView.swift; sourceTree = "<group>"; };
-		C52C0F29E1519749732FC5F6 /* PersonalLimits.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = PersonalLimits.app; sourceTree = BUILT_PRODUCTS_DIR; };
-		C600FD1A1B741AE08F11BEBE /* PersonalLimitsWidget.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = PersonalLimitsWidget.appex; sourceTree = BUILT_PRODUCTS_DIR; };
-		CAAD563C0793F3396CD007F1 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		C52C0F29E1519749732FC5F6 /* PersonalLimits.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = PersonalLimits.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		C600FD1A1B741AE08F11BEBE /* PersonalLimitsWidget.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = PersonalLimitsWidget.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		CAAD563C0793F3396CD007F1 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		CE5BB9EC4FB2DF3999E8E8C0 /* CursorProvider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CursorProvider.swift; sourceTree = "<group>"; };
 		D115D7753BDFC2E8C5733C3D /* PersonalLimitsWatch.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = PersonalLimitsWatch.entitlements; sourceTree = "<group>"; };
-		D79F7A005835FEE343D6D2CA /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		D79F7A005835FEE343D6D2CA /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		DA06263D63FFDFCF24101080 /* PersonalLimitsWidget.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = PersonalLimitsWidget.entitlements; sourceTree = "<group>"; };
 		DAC74968449802865157F9E7 /* ProviderAlert.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProviderAlert.swift; sourceTree = "<group>"; };
 		DAE8DC105969B80FB9473F91 /* WatchDashboardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchDashboardView.swift; sourceTree = "<group>"; };
@@ -271,6 +272,14 @@
 /* End PBXFileReference section */
 
 /* Begin PBXGroup section */
+		0660925C028BB9B568F854EA /* Config */ = {
+			isa = PBXGroup;
+			children = (
+				6A6C0B7BD8FD43EDCF7ADCC0 /* Base.xcconfig */,
+			);
+			path = Config;
+			sourceTree = "<group>";
+		};
 		2F77EFFCC60482A2D9AAD982 /* Views */ = {
 			isa = PBXGroup;
 			children = (
@@ -454,6 +463,7 @@
 			isa = PBXGroup;
 			children = (
 				61D1AD40B19B300A8AD0EBF4 /* App */,
+				0660925C028BB9B568F854EA /* Config */,
 				5C156E17DB0C828A5493F927 /* Shared */,
 				5A48A10349AAD83D36C7D6AD /* Watch */,
 				356F2D77A6021B2FE83F7E14 /* WatchWidget */,
@@ -623,15 +633,19 @@
 				LastUpgradeCheck = 2600;
 				TargetAttributes = {
 					0B1BA603ED506F88EFA932EE = {
+						DevelopmentTeam = "";
 						ProvisioningStyle = Automatic;
 					};
 					380C4694353C61613A12FFE3 = {
+						DevelopmentTeam = "";
 						ProvisioningStyle = Automatic;
 					};
 					B7F412F0DF24671CEB3A5865 = {
+						DevelopmentTeam = "";
 						ProvisioningStyle = Automatic;
 					};
 					B9E90E4542AC030843D4189F = {
+						DevelopmentTeam = "";
 						ProvisioningStyle = Automatic;
 					};
 				};
@@ -858,6 +872,7 @@
 /* Begin XCBuildConfiguration section */
 		2B340B5B3406BF1C6780BF40 /* Debug */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = 6A6C0B7BD8FD43EDCF7ADCC0 /* Base.xcconfig */;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				CLANG_ANALYZER_NONNULL = YES;
@@ -893,7 +908,6 @@
 				COPY_PHASE_STRIP = NO;
 				CURRENT_PROJECT_VERSION = 1;
 				DEBUG_INFORMATION_FORMAT = dwarf;
-				DEVELOPMENT_TEAM = "";
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				ENABLE_TESTABILITY = YES;
 				ENABLE_USER_SCRIPT_SANDBOXING = YES;
@@ -931,7 +945,6 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				CODE_SIGN_ENTITLEMENTS = Widget/PersonalLimitsWidget.entitlements;
-				DEVELOPMENT_TEAM = YM5UAR3NYN;
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = Widget/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = "Personal Limits";
@@ -940,7 +953,7 @@
 					"@executable_path/Frameworks",
 					"@executable_path/../../Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.ericmargay.personallimits.widget;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(PL_APP_BUNDLE_ID).widget";
 				SDKROOT = iphoneos;
 				SKIP_INSTALL = YES;
 				TARGETED_DEVICE_FAMILY = "1,2";
@@ -951,7 +964,6 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				CODE_SIGN_ENTITLEMENTS = WatchWidget/PersonalLimitsWatchWidget.entitlements;
-				DEVELOPMENT_TEAM = YM5UAR3NYN;
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = WatchWidget/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = "Personal Limits";
@@ -960,7 +972,7 @@
 					"@executable_path/Frameworks",
 					"@executable_path/../../Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.ericmargay.personallimits.watchkitapp.widget;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(PL_APP_BUNDLE_ID).watchkitapp.widget";
 				SDKROOT = watchos;
 				SKIP_INSTALL = YES;
 				TARGETED_DEVICE_FAMILY = 4;
@@ -972,10 +984,9 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_ENTITLEMENTS = Watch/PersonalLimitsWatch.entitlements;
-				DEVELOPMENT_TEAM = YM5UAR3NYN;
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = Watch/Info.plist;
-				PRODUCT_BUNDLE_IDENTIFIER = com.ericmargay.personallimits.watchkitapp;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(PL_APP_BUNDLE_ID).watchkitapp";
 				SDKROOT = watchos;
 				SKIP_INSTALL = YES;
 				TARGETED_DEVICE_FAMILY = 4;
@@ -989,14 +1000,13 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_ENTITLEMENTS = App/PersonalLimits.entitlements;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
-				DEVELOPMENT_TEAM = YM5UAR3NYN;
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = App/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.ericmargay.personallimits;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(PL_APP_BUNDLE_ID)";
 				SDKROOT = iphoneos;
 				SUPPORTS_MACCATALYST = NO;
 				TARGETED_DEVICE_FAMILY = "1,2";
@@ -1007,7 +1017,6 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				CODE_SIGN_ENTITLEMENTS = Widget/PersonalLimitsWidget.entitlements;
-				DEVELOPMENT_TEAM = YM5UAR3NYN;
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = Widget/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = "Personal Limits";
@@ -1016,7 +1025,7 @@
 					"@executable_path/Frameworks",
 					"@executable_path/../../Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.ericmargay.personallimits.widget;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(PL_APP_BUNDLE_ID).widget";
 				SDKROOT = iphoneos;
 				SKIP_INSTALL = YES;
 				TARGETED_DEVICE_FAMILY = "1,2";
@@ -1030,14 +1039,13 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_ENTITLEMENTS = App/PersonalLimits.entitlements;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
-				DEVELOPMENT_TEAM = YM5UAR3NYN;
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = App/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.ericmargay.personallimits;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(PL_APP_BUNDLE_ID)";
 				SDKROOT = iphoneos;
 				SUPPORTS_MACCATALYST = NO;
 				TARGETED_DEVICE_FAMILY = "1,2";
@@ -1048,7 +1056,6 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				CODE_SIGN_ENTITLEMENTS = WatchWidget/PersonalLimitsWatchWidget.entitlements;
-				DEVELOPMENT_TEAM = YM5UAR3NYN;
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = WatchWidget/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = "Personal Limits";
@@ -1057,7 +1064,7 @@
 					"@executable_path/Frameworks",
 					"@executable_path/../../Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.ericmargay.personallimits.watchkitapp.widget;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(PL_APP_BUNDLE_ID).watchkitapp.widget";
 				SDKROOT = watchos;
 				SKIP_INSTALL = YES;
 				TARGETED_DEVICE_FAMILY = 4;
@@ -1069,10 +1076,9 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_ENTITLEMENTS = Watch/PersonalLimitsWatch.entitlements;
-				DEVELOPMENT_TEAM = YM5UAR3NYN;
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = Watch/Info.plist;
-				PRODUCT_BUNDLE_IDENTIFIER = com.ericmargay.personallimits.watchkitapp;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(PL_APP_BUNDLE_ID).watchkitapp";
 				SDKROOT = watchos;
 				SKIP_INSTALL = YES;
 				TARGETED_DEVICE_FAMILY = 4;
@@ -1081,6 +1087,7 @@
 		};
 		F15EE71A846AF064DACF37D2 /* Release */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = 6A6C0B7BD8FD43EDCF7ADCC0 /* Base.xcconfig */;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				CLANG_ANALYZER_NONNULL = YES;
@@ -1116,7 +1123,6 @@
 				COPY_PHASE_STRIP = NO;
 				CURRENT_PROJECT_VERSION = 1;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
-				DEVELOPMENT_TEAM = "";
 				ENABLE_NS_ASSERTIONS = NO;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				ENABLE_USER_SCRIPT_SANDBOXING = YES;

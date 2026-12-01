@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Manual de instalación — Personal Limits</title>
+  <meta name="description" content="Paso a paso para instalar Personal Limits gratis en tu iPhone con tu propio Xcode: sin experiencia previa, con una cuenta de Apple gratuita.">
+  <link rel="canonical" href="https://ericmargay.github.io/Personal_Limits/manual.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Personal Limits">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:url" content="https://ericmargay.github.io/Personal_Limits/manual.html">
+  <meta property="og:title" content="Cómo instalar Personal Limits en tu iPhone, paso a paso">
+  <meta property="og:description" content="Gratis y de código abierto. Con un Mac, Xcode y una cuenta de Apple gratuita, en unos 20 minutos tienes tus límites de Claude, Codex, Cursor, Copilot y Grok en el iPhone y el Apple Watch.">
+  <meta property="og:image" content="https://ericmargay.github.io/Personal_Limits/og-image.png">
+  <meta property="og:image:secure_url" content="https://ericmargay.github.io/Personal_Limits/og-image.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Icono de Personal Limits con el lema: sabe cuánto te queda antes de que tu IA te frene">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Cómo instalar Personal Limits en tu iPhone, paso a paso">
+  <meta name="twitter:description" content="Gratis y de código abierto, con una cuenta de Apple gratuita.">
+  <meta name="twitter:image" content="https://ericmargay.github.io/Personal_Limits/og-image.png">
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="wrap nav"><a class="brand" href="./"><span class="logo"></span>Personal Limits</a><nav class="nav-links"><a href="./">Inicio</a><a href="support.html">Soporte</a><a href="./#apoyar">Apoyar</a></nav></div></header>
+
+<main class="doc manual">
+  <h1>Manual de instalación</h1>
+  <p class="updated">Cómo poner Personal Limits en tu iPhone (y tu Apple Watch) compilándolo tú mismo. No hace falta saber programar: son unos 20 minutos la primera vez, casi todo esperas a que Xcode termine.</p>
+
+  <nav class="toc">
+    <strong>En esta página</strong>
+    <ol>
+      <li><a href="#necesitas">Qué necesitas</a></li>
+      <li><a href="#instalar">Instalar en el iPhone (7 pasos)</a></li>
+      <li><a href="#usar">Primeros pasos en la app</a></li>
+      <li><a href="#extras">Widgets, Apple Watch, historial y ESP32</a></li>
+      <li><a href="#actualizar">Actualizar a una versión nueva</a></li>
+      <li><a href="#problemas">Si algo falla</a></li>
+    </ol>
+  </nav>
+
+  <h2 id="necesitas">1. Qué necesitas</h2>
+  <ul class="check">
+    <li><strong>Un Mac</strong> con una versión reciente de macOS (la que pida la última versión de Xcode).</li>
+    <li><strong>Xcode</strong>, gratis en la Mac App Store. Ocupa bastante: deja unos 40 GB libres.</li>
+    <li><strong>Un iPhone</strong> con iOS 17 o posterior y su cable para conectarlo al Mac.</li>
+    <li><strong>Un Apple ID.</strong> Vale el tuyo de siempre, sin pagar nada.</li>
+    <li>Opcional: un Apple Watch con watchOS 10 o posterior, y un ESP32 con un anillo de NeoPixels si quieres ver el uso en LEDs.</li>
+  </ul>
+  <p class="callout">Con un Apple ID gratuito la app funciona igual, pero Apple la caduca a los <strong>7 días</strong>: basta con repetir el paso 6 (pulsar Run en Xcode) para renovarla, sin perder nada. Con la cuenta de desarrollador de pago (99 $/año) dura un año.</p>
+
+  <h2 id="instalar">2. Instalar en el iPhone</h2>
+
+  <h3><span class="step">1</span>Instala Xcode</h3>
+  <p>Búscalo en la Mac App Store e instálalo. Ábrelo una vez: si te pide instalar componentes adicionales o la plataforma de iOS, acepta y espera a que termine.</p>
+
+  <h3><span class="step">2</span>Añade tu Apple ID a Xcode</h3>
+  <ol>
+    <li>En Xcode, menú <strong>Xcode › Settings…</strong> (o <strong>Ajustes…</strong>) › pestaña <strong>Accounts</strong>.</li>
+    <li>Pulsa <strong>+</strong> abajo a la izquierda › <strong>Apple ID</strong> e inicia sesión.</li>
+    <li>Selecciona tu cuenta, pulsa <strong>Manage Certificates…</strong> › <strong>+</strong> › <strong>Apple Development</strong>. Así Xcode crea tu certificado de desarrollo.</li>
+  </ol>
+
+  <h3><span class="step">3</span>Descarga el proyecto</h3>
+  <p>Abre la app <strong>Terminal</strong> (Aplicaciones › Utilidades) y pega estas dos líneas, una cada vez, pulsando Intro:</p>
+  <pre><code>git clone https://github.com/ericmargay/Personal_Limits.git
+cd Personal_Limits</code></pre>
+  <p class="muted">Si te pide instalar las «herramientas de línea de comandos», acepta y vuelve a pegar la primera línea. ¿Prefieres no usar <code>git</code>? En la <a href="https://github.com/ericmargay/Personal_Limits">página del proyecto</a> pulsa <strong>Code › Download ZIP</strong>, descomprímelo, escribe <code>cd </code> (con espacio) en Terminal y arrastra la carpeta a la ventana antes de pulsar Intro.</p>
+
+  <h3><span class="step">4</span>Configura tu firma</h3>
+  <p>En la misma ventana de Terminal, pega:</p>
+  <pre><code>sh scripts/configure.sh</code></pre>
+  <p>El script encuentra tu equipo de Apple (el <em>Team ID</em>) en el certificado del paso 2 y te propone un nombre único para tu copia de la app. Pulsa <strong>Intro</strong> dos veces para aceptar lo que propone. Al terminar dice <em>«Listo»</em>.</p>
+  <p class="muted">Esto crea un archivo <code>Config/Local.xcconfig</code> solo en tu Mac, con tus datos. No se comparte con nadie.</p>
+
+  <h3><span class="step">5</span>Prepara el iPhone</h3>
+  <ol>
+    <li>Conéctalo al Mac con el cable, desbloquéalo y, si pregunta, pulsa <strong>Confiar</strong> en este ordenador.</li>
+    <li>Activa el <strong>Modo de desarrollador</strong>: Ajustes › Privacidad y seguridad › Modo de desarrollador (abajo del todo) › actívalo y deja que el iPhone se reinicie. Si no ves la opción, haz primero el paso 6 una vez: aparece después de que Xcode vea el iPhone.</li>
+  </ol>
+
+  <h3><span class="step">6</span>Compila e instala</h3>
+  <ol>
+    <li>Abre el proyecto: en Terminal escribe <code>open PersonalLimits.xcodeproj</code> (o haz doble clic en ese archivo dentro de la carpeta).</li>
+    <li>Arriba en el centro de Xcode verás dos menús: en el primero elige <strong>PersonalLimits</strong>; en el segundo, <strong>tu iPhone</strong>.</li>
+    <li>Pulsa el botón <strong>▶︎ (Run)</strong> o <strong>⌘R</strong>. La primera vez tarda unos minutos («Preparing…», «Copying shared cache…»).</li>
+  </ol>
+  <p class="callout">No cambies nada en la pestaña <em>Signing &amp; Capabilities</em> de Xcode: la firma ya la toma del paso 4.</p>
+
+  <h3><span class="step">7</span>Autoriza la app en el iPhone</h3>
+  <p>La primera vez el iPhone dirá que el desarrollador no es de confianza. Ve a Ajustes › General › <strong>VPN y gestión de dispositivos</strong> › toca tu Apple ID › <strong>Confiar</strong>. Ya puedes abrir Personal Limits desde la pantalla de inicio.</p>
+  <p>Para que los datos se actualicen solos, activa también Ajustes › General › <strong>Actualización en segundo plano</strong> › Personal Limits.</p>
+
+  <h2 id="usar">3. Primeros pasos en la app</h2>
+  <ol>
+    <li>Al abrirla por primera vez lee el aviso: la app usa los mismos datos que muestran las herramientas oficiales, a través de accesos que los proveedores pueden cambiar sin avisar.</li>
+    <li>Toca el engranaje (Ajustes) › <strong>Proveedores</strong> › <strong>Conectar</strong> en el que uses:
+      <ul>
+        <li><strong>Claude, Codex y Grok:</strong> se abre la página oficial para iniciar sesión. La app solo pide permiso de lectura.</li>
+        <li><strong>Cursor:</strong> pulsa <em>Yes, Log In</em> en la página que se abre.</li>
+        <li><strong>Copilot:</strong> la app te da un código; cópialo, ábrelo en GitHub, autoriza y vuelve a la app.</li>
+      </ul>
+    </li>
+    <li><strong>¿Tienes dos cuentas del mismo proveedor</strong> (personal y trabajo)? Pulsa <strong>Añadir cuenta</strong> junto a ese proveedor. Se abre una ventana privada para que entres con la otra cuenta. Con el menú <strong>⋯</strong> de cada cuenta puedes ponerle un nombre («Trabajo»), volver a iniciar sesión o desconectarla.</li>
+    <li>Vuelve al panel: verás cada cuenta con su sesión, su semana y la cuenta atrás hasta el reinicio. Desliza hacia abajo para actualizar.</li>
+  </ol>
+
+  <h2 id="extras">4. Widgets, Apple Watch, historial y ESP32</h2>
+  <details open><summary>Añadir un widget</summary><p>Mantén pulsada la pantalla de inicio (o la de bloqueo) › <strong>Editar</strong> › <strong>Añadir widget</strong> › Personal Limits. Mantén pulsado el widget › <strong>Editar widget</strong> para elegir un proveedor o una cuenta concreta: así puedes tener un widget por cuenta.</p></details>
+  <details><summary>Apple Watch</summary><p>Si tu reloj está emparejado, la app se instala sola junto con la del iPhone. Si no aparece, abre la app <strong>Watch</strong> del iPhone, busca Personal Limits y pulsa <strong>Instalar</strong>. El reloj recibe los datos del iPhone; para las complicaciones, edita la esfera y elige Personal Limits.</p></details>
+  <details><summary>Historial de uso</summary><p>Toca el icono de gráfico del panel o <strong>Historial</strong> en cada tarjeta: verás cómo ha cambiado tu uso en 24 h, 7, 30 o 90 días, cuánto subió, el ritmo y, si vas rápido, a qué hora llegarías al límite. Se puede exportar a CSV. Todo se guarda solo en tu iPhone.</p></details>
+  <details><summary>LEDs en el escritorio con un ESP32 (opcional)</summary><p>Necesitas un ESP32 y un anillo de 16 NeoPixels. El firmware y las instrucciones de montaje están en la <a href="https://github.com/ericmargay/Personal_Limits/tree/master/firmware">carpeta firmware del proyecto</a>. Después, en la app: Ajustes › ESP32 / NeoPixels.</p></details>
+
+  <h2 id="actualizar">5. Actualizar a una versión nueva</h2>
+  <p>En Terminal, dentro de la carpeta del proyecto:</p>
+  <pre><code>git pull</code></pre>
+  <p>Y vuelve a pulsar <strong>Run</strong> en Xcode (paso 6). Tus cuentas, ajustes e historial se conservan.</p>
+
+  <h2 id="problemas">6. Si algo falla</h2>
+  <details><summary>Xcode dice que el identificador «no está disponible» o «failed to register bundle identifier»</summary><p>Otra persona usa ese nombre. Repite el paso 4 eligiendo otro: <code>sh scripts/configure.sh --force</code> y escribe por ejemplo <code>com.tunombre</code> cuando pida el prefijo.</p></details>
+  <details><summary>«No signing certificate» o «No account for team»</summary><p>Revisa el paso 2 (cuenta añadida y certificado <em>Apple Development</em> creado) y repite el paso 4 con <code>sh scripts/configure.sh --force</code>.</p></details>
+  <details><summary>«Developer Mode disabled» o el iPhone no aparece en Xcode</summary><p>Desbloquea el iPhone, acepta <em>Confiar</em> y activa el Modo de desarrollador (paso 5). Si sigue sin aparecer, desconecta y vuelve a conectar el cable.</p></details>
+  <details><summary>«Desarrollador no fiable» al abrir la app</summary><p>Haz el paso 7: Ajustes › General › VPN y gestión de dispositivos › tu Apple ID › Confiar.</p></details>
+  <details><summary>La app dejó de abrirse al cabo de una semana</summary><p>Es la caducidad de 7 días de los Apple ID gratuitos. Conecta el iPhone y pulsa Run en Xcode otra vez: no pierdes nada.</p></details>
+  <details><summary>«Maximum App ID limit reached»</summary><p>Con un Apple ID gratuito se pueden crear 10 identificadores por semana y esta app usa 4. No cambies el prefijo del paso 4 sin necesidad; si ya pasó, espera unos días.</p></details>
+  <details><summary>El widget no cambia</summary><p>iOS decide cuándo refresca los widgets (normalmente cada 15–30 min). Abre la app para forzar una lectura y comprueba que «Actualización en segundo plano» esté activa.</p></details>
+  <details><summary>Un proveedor pide volver a iniciar sesión</summary><p>Es normal de vez en cuando. Toca <strong>Volver a conectar</strong> en su tarjeta. Si les pasa a todos los usuarios a la vez, lo verás en la <a href="status.html">página de estado</a>.</p></details>
+  <details><summary>Quiero probarla sin iPhone</summary><p>Salta los pasos 4, 5 y 7: en el paso 6 elige un simulador (por ejemplo «iPhone 17») en lugar de tu iPhone.</p></details>
+  <p>¿No se resuelve? Mira la <a href="support.html">página de soporte</a> o abre un <a href="https://github.com/ericmargay/Personal_Limits/issues">issue en GitHub</a> contando el mensaje exacto que ves.</p>
+
+  <div class="support-box">
+    <h2>¿Te ha sido útil?</h2>
+    <p>Personal Limits es gratis y de código abierto. Si te ahorra algún susto, puedes invitarme a un café.</p>
+    <div class="btn-row">
+      <a class="btn coffee" href="https://buymeacoffee.com/ericmargayv" target="_blank" rel="noopener">☕ Buy Me a Coffee</a>
+      <a class="btn paypal" href="https://paypal.me/ericmargay" target="_blank" rel="noopener">Donar con PayPal</a>
+    </div>
+  </div>
+</main>
+
+<footer><div class="wrap"><div class="foot-links"><a href="./">Inicio</a><a href="support.html">Soporte</a><a href="privacy.html">Privacidad</a><a href="terms.html">Términos</a><a href="https://github.com/ericmargay/Personal_Limits">GitHub</a></div><p class="legal">© 2026 Personal Limits. Código abierto con licencia MIT.</p></div></footer>
+</body>
+</html>

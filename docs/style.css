@@ -67,8 +67,13 @@ header {
 .btn.primary { background: var(--text); color: #0b0d14; border-color: transparent; }
 .btn.primary:hover { background: #fff; }
 .btn.soon { opacity: .75; cursor: default; }
-.btn.etsy { background: #f1641e; color: #fff; border-color: transparent; }
-.btn.etsy:hover { background: #ff7a3c; }
+.btn.coffee { background: #ffdd00; color: #0b0d14; border-color: transparent; font-weight: 600; }
+.btn.coffee:hover { background: #ffe540; }
+.btn.paypal { background: #0070ba; color: #fff; border-color: transparent; font-weight: 600; }
+.btn.paypal:hover { background: #0a84d6; }
+.support { text-align: center; }
+.support .lead { margin-left: auto; margin-right: auto; }
+.support .btn-row { justify-content: center; }
 .btn-row { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 24px; }
 
 /* Hero */
@@ -183,3 +188,21 @@ footer { border-top: 1px solid var(--border); padding: 40px 0 60px; color: var(-
 .doc p, .doc li { color: #c9cedb; }
 .doc .updated { color: var(--muted); font-size: .9rem; margin-bottom: 30px; }
 .callout { border-left: 3px solid var(--accent); background: rgba(139,156,255,.08); padding: 12px 16px; border-radius: 0 12px 12px 0; margin: 16px 0; }
+
+/* Manual de instalación */
+.manual h3 { margin-top: 28px; display: flex; align-items: center; gap: 12px; }
+.manual .step { flex: none; display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--accent); color: #0b0d14; font-size: .95rem; font-weight: 800; }
+.manual ol, .manual ul:not(.check) { padding-left: 22px; }
+.manual li { margin-bottom: 8px; }
+.manual pre { background: #05060b; border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; overflow-x: auto; margin: 12px 0; }
+.manual pre code { background: none; padding: 0; font-size: .95rem; color: #e8ebf4; white-space: pre; }
+.manual .muted { font-size: .92rem; }
+.toc { border: 1px solid var(--border); border-radius: 14px; background: var(--card); padding: 16px 20px; margin: 8px 0 12px; }
+.toc ol { margin: 8px 0 0; padding-left: 20px; }
+.toc li { margin-bottom: 4px; }
+.support-box { margin-top: 48px; padding: 28px; border-radius: var(--radius); background: var(--card); border: 1px solid var(--border); text-align: center; }
+.support-box h2 { margin-top: 0; }
+.support-box .btn-row { justify-content: center; }
+.btn-row.center { justify-content: center; }
+.doc [id] { scroll-margin-top: 90px; }
+@media (max-width: 520px) { .manual pre code { font-size: .8rem; } }

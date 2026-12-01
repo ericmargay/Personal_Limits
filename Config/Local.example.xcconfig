@@ -1,0 +1,9 @@
+// Copia este fichero a Config/Local.xcconfig y pon tus datos (o ejecuta
+// scripts/configure.sh, que lo hace por ti). Local.xcconfig no se sube.
+
+// Tu Team ID (10 caracteres). Xcode › Settings › Accounts › tu equipo, o el
+// campo OU de tu certificado "Apple Development". Vale una cuenta gratuita.
+DEVELOPMENT_TEAM = ABCDE12345
+
+// Prefijo único y tuyo para los identificadores de la app.
+PL_BUNDLE_ID_PREFIX = com.tunombre

@@ -55,13 +55,13 @@ struct SettingsView: View {
                             .lineLimit(1)
                     }
                 }
-                Link(destination: StoreLinks.etsyShop) {
-                    Label("Módulo ESP32 ya montado (Etsy)", systemImage: "bag")
+                Link(destination: StoreLinks.firmware) {
+                    Label("Montarlo tú mismo (firmware en GitHub)", systemImage: "wrench.and.screwdriver")
                 }
             } header: {
                 Text("Dispositivo físico")
             } footer: {
-                Text("Refleja tu uso con LEDs en el escritorio. Puedes montarlo tú con el firmware del repositorio o pedirlo listo para enchufar.")
+                Text("Refleja tu uso con LEDs en el escritorio. El firmware es abierto y está en el repositorio, con la lista de piezas y cómo montarlo.")
             }
 
             Section {
@@ -199,6 +199,9 @@ struct SettingsView: View {
                 }
                 Link(destination: StoreLinks.support) {
                     Label("Soporte y preguntas frecuentes", systemImage: "questionmark.circle")
+                }
+                Link(destination: StoreLinks.sourceCode) {
+                    Label("Código fuente (MIT)", systemImage: "chevron.left.forwardslash.chevron.right")
                 }
                 LabeledContent("Versión", value: Bundle.main.versionText)
                 Text("No está afiliada a Anthropic, OpenAI, Anysphere, GitHub ni xAI.")

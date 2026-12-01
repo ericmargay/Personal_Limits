@@ -1,0 +1,20 @@
+// Configuración común a todos los targets.
+//
+// Lo que depende de quién compila (equipo de firma e identificadores) va en
+// Config/Local.xcconfig, que NO se sube al repositorio. Créalo con
+// `scripts/configure.sh` o copiando Config/Local.example.xcconfig.
+// Sin Local.xcconfig el proyecto compila y se ejecuta en el simulador.
+
+// Equipo de firma. Vacío basta para el simulador; para un iPhone real pon el
+// tuyo en Local.xcconfig.
+DEVELOPMENT_TEAM =
+
+// Prefijo de los identificadores. En un dispositivo tiene que ser tuyo
+// (com.tunombre): Apple no deja registrar uno que ya use otra cuenta.
+PL_BUNDLE_ID_PREFIX = com.example
+
+// Derivados: no hace falta tocarlos.
+PL_APP_BUNDLE_ID = $(PL_BUNDLE_ID_PREFIX).personallimits
+PL_APP_GROUP = group.$(PL_APP_BUNDLE_ID)
+
+#include? "Local.xcconfig"

@@ -20,11 +20,13 @@
 	<string>$(MARKETING_VERSION)</string>
 	<key>CFBundleVersion</key>
 	<string>$(CURRENT_PROJECT_VERSION)</string>
+	<key>PLAppGroup</key>
+	<string>$(PL_APP_GROUP)</string>
 	<key>CFBundleURLTypes</key>
 	<array>
 		<dict>
 			<key>CFBundleURLName</key>
-			<string>com.ericmargay.personallimits</string>
+			<string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
 			<key>CFBundleURLSchemes</key>
 			<array>
 				<string>personallimits</string>
@@ -48,7 +50,7 @@
 	</array>
 	<key>BGTaskSchedulerPermittedIdentifiers</key>
 	<array>
-		<string>com.ericmargay.personallimits.refresh</string>
+		<string>$(PRODUCT_BUNDLE_IDENTIFIER).refresh</string>
 	</array>
 	<key>NSLocalNetworkUsageDescription</key>
 	<string>Personal Limits envía tu porcentaje de uso al ESP32 que tienes en tu red Wi‑Fi para mostrarlo con NeoPixels.</string>

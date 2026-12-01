@@ -1,6 +1,10 @@
 # Personal Limits
 
-App para iPhone, iPad y Apple Watch (SwiftUI) que muestra los límites de uso de
+[![Licencia MIT](https://img.shields.io/badge/licencia-MIT-blue.svg)](LICENSE)
+[![Buy Me a Coffee](https://img.shields.io/badge/Buy%20Me%20a%20Coffee-apoyar-ffdd00?logo=buymeacoffee&logoColor=black)](https://buymeacoffee.com/ericmargayv)
+[![PayPal](https://img.shields.io/badge/PayPal-donar-0070ba?logo=paypal&logoColor=white)](https://paypal.me/ericmargay)
+
+App de código abierto para iPhone, iPad y Apple Watch (SwiftUI) que muestra los límites de uso de
 **Claude** (Pro/Max, el mismo dato que `/usage` en Claude Code), **Codex** (ChatGPT Plus/Pro),
 **Cursor**, **GitHub Copilot** y **Grok**, en **español e inglés**, con:
 
@@ -15,10 +19,10 @@ App para iPhone, iPad y Apple Watch (SwiftUI) que muestra los límites de uso de
 - **Historial de uso** con gráficos (24 h, 7, 30 y 90 días o todo): consumo contando reinicios,
   cambio neto, pico, ritmo medio, consumo por hora/día, lista de cambios, proyección de la sesión
   actual ("a este ritmo llegarás al límite a las…") y exportación a CSV. Solo en el dispositivo.
-- **Envío a un ESP32** por Wi‑Fi para reflejar el uso con NeoPixels (firmware en `firmware/`)
-  y sección para pedir el módulo ya montado en Etsy.
-- **Sin anuncios** ni SDK de terceros.
-- **Sitio web** para GitHub Pages en `docs/` (landing, privacidad, términos, soporte).
+- **Envío a un ESP32** por Wi‑Fi para reflejar el uso con NeoPixels (firmware abierto en `firmware/`).
+- **Sin anuncios** ni SDK de terceros. Gratis y con licencia MIT: compílala en tu propio Xcode.
+- **Sitio web** para GitHub Pages en `docs/` (landing, manual de instalación, privacidad, términos, soporte).
+  La imagen que aparece al compartir el enlace es `docs/og-image.png`; se regenera con `scripts/make-og-image.sh`.
 
 Usa endpoints no documentados de Claude Code y Codex CLI que pueden cambiar sin aviso.
 
@@ -26,8 +30,10 @@ Usa endpoints no documentados de Claude Code y Codex CLI que pueden cambiar sin 
 
 ```
 project.yml                 Especificación XcodeGen (el .xcodeproj generado también está en el repo)
-App/                        App iOS/iPadOS (vistas, OAuth en Safari, anuncios, puente con el Watch)
-  Store/StoreLinks.swift    URLs públicas: web, privacidad, soporte, Etsy, App Store
+Config/                     Base.xcconfig (común) + Local.xcconfig (tu firma; no se sube)
+scripts/configure.sh        Crea Config/Local.xcconfig con tu Team ID y tu prefijo
+App/                        App iOS/iPadOS (vistas, OAuth en Safari, puente con el Watch)
+  Store/StoreLinks.swift    URLs públicas: web, privacidad, soporte, código fuente
   Watch/WatchBridge.swift   Envía las lecturas al reloj y atiende sus peticiones
   Views/History/            Pantalla de historial (gráficos, cifras, cambios, exportar CSV)
 Widget/                     Extensión WidgetKit iOS (configurable: Todos / Claude / Codex)
@@ -45,22 +51,42 @@ docs/                       Sitio web estático para GitHub Pages
 - Para probar: un Apple ID (cuenta gratuita). Para publicar: Apple Developer Program (99 $/año).
 - Opcional: [XcodeGen](https://github.com/yonaskolb/XcodeGen) (`brew install xcodegen`) si editas `project.yml`.
 
-## Instalar en el iPhone (cuenta gratuita)
+## Compilar en tu Xcode
 
-1. Abre `PersonalLimits.xcodeproj` en Xcode.
-2. En **Xcode → Settings → Accounts** añade tu Apple ID si no está.
-3. En cada target (**PersonalLimits**, **PersonalLimitsWidget**, **PersonalLimitsWatch**,
-   **PersonalLimitsWatchWidget**) → *Signing & Capabilities* → *Team*: tu equipo.
-   - Si otro Apple ID ya usa el bundle ID, cambia `com.ericmargay.personallimits` (y los sufijos
-     `.widget`, `.watchkitapp`, `.watchkitapp.widget`) en `project.yml`, el App Group
-     `group.com.ericmargay.personallimits` en los cuatro `.entitlements` y en `Shared/AppConfig.swift`,
-     y `WKCompanionAppBundleIdentifier` en `Watch/Info.plist`. Regenera con `xcodegen generate`.
-4. Conecta el iPhone, elige el dispositivo y pulsa **Run** (⌘R).
-5. En el iPhone: **Ajustes → General → VPN y gestión de dispositivos → confía** en tu Apple ID.
-6. Activa **Ajustes → General → Actualización en segundo plano** para Personal Limits.
+> ¿Primera vez con Xcode? Sigue el **[manual de instalación paso a paso](https://ericmargay.github.io/Personal_Limits/manual.html)**,
+> pensado para quien no programa. Aquí abajo va la versión corta.
+
+El proyecto no lleva el equipo de firma ni los identificadores de nadie: cada persona pone los
+suyos en `Config/Local.xcconfig`, que no se sube al repositorio. De ahí salen los cuatro bundle
+IDs (app, widget, app del reloj y complicaciones), el App Group de los `.entitlements` y el que
+lee el código en tiempo de ejecución, así que no hay que tocar ningún otro archivo.
+
+**En el simulador** no hace falta configurar nada: abre `PersonalLimits.xcodeproj`, elige el
+esquema **PersonalLimits** y un simulador, y pulsa **Run** (⌘R).
+
+**En tu iPhone** (vale un Apple ID gratuito):
+
+1. En **Xcode → Settings → Accounts** añade tu Apple ID si no está.
+2. Desde la carpeta del repositorio ejecuta:
+
+   ```bash
+   scripts/configure.sh
+   ```
+
+   Detecta tu Team ID en tus certificados de desarrollo y te propone un prefijo único
+   (`com.<tu team>`); crea `Config/Local.xcconfig`. También puedes pasarlos directamente
+   (`scripts/configure.sh ABCDE12345 com.tunombre`) o copiar `Config/Local.example.xcconfig`.
+3. Abre `PersonalLimits.xcodeproj`, elige tu iPhone y pulsa **Run**. No elijas el equipo en
+   *Signing & Capabilities*: lo toma de `Local.xcconfig` (si lo cambias ahí, Xcode lo escribe en el
+   proyecto compartido).
+4. En el iPhone: **Ajustes → General → VPN y gestión de dispositivos → confía** en tu Apple ID.
+5. Activa **Ajustes → General → Actualización en segundo plano** para Personal Limits.
 
 Con cuenta gratuita la firma caduca a los **7 días** (vuelve a pulsar Run) y hay un máximo de
 10 App IDs nuevos por semana (esta app usa 4: app, widget, watch app, watch widget).
+
+Si publicas tu propia versión, cambia también las URLs de `App/Store/StoreLinks.swift` y
+`AppConfig.statusURL` por las de tu sitio.
 
 ## Conectar proveedores
 
@@ -150,19 +176,16 @@ las APIs directamente, está en el repositorio hermano
    en *Encontrados en la red* (Bonjour) o escribe `limits.local` / su IP.
 3. *Probar conexión* muestra el estado del ESP32; *Enviar datos ahora* fuerza un envío.
 
-La sección *Módulo listo para usar* enlaza a la tienda Etsy (`StoreLinks.etsyShop`): cambia la
-URL por la de tu tienda cuando la crees.
-
 ## Publicar en la App Store
 
 Lo que ya está hecho: iPad, Apple Watch, icono sin alfa, `PrivacyInfo.xcprivacy` sin seguimiento,
 sitio con privacidad, términos, soporte y estado, localización español/inglés (String Catalog en
 `Shared/Localizable.xcstrings` e `InfoPlist.xcstrings` por target; el inglés es el idioma de reserva).
 
-Pendiente: Apple Developer Program y Team en los cuatro targets; GitHub Pages (Settings → Pages →
-master `/docs`) y cambiar `CAMBIA-ESTE-CORREO@ejemplo.com` en las páginas legales; URL real de Etsy
-en `StoreLinks.etsyShop`; decidir el modelo de negocio. En *App Privacy* de App Store Connect: sin
-datos recogidos.
+Pendiente: Apple Developer Program (el Team va en `Config/Local.xcconfig`); GitHub Pages
+(Settings → Pages → master `/docs`) y cambiar `CAMBIA-ESTE-CORREO@ejemplo.com` en las páginas
+legales. En *App Privacy* de App Store Connect: sin datos recogidos. Las donaciones van solo en la
+web y en GitHub, no dentro de la app: la App Store exige compra integrada para las propinas.
 
 **Riesgo legal**: la política de Anthropic para Claude Code (*Authentication and credential use*)
 no permite a terceros ofrecer inicio de sesión con Claude.ai ni almacenar sus tokens. Los demás
@@ -261,8 +284,25 @@ brew install xcodegen
 xcodegen generate
 ```
 
-Al regenerar se pierde el Team elegido en Xcode; vuelve a seleccionarlo o escribe tu
-`DEVELOPMENT_TEAM` en `project.yml`.
+Hazlo tras añadir o quitar archivos. El Team y los identificadores no se pierden: están en
+`Config/Local.xcconfig`, no en el proyecto.
+
+## Contribuir
+
+Los pull requests son bienvenidos. Antes de abrir uno: compila los cuatro targets, añade cada
+texto nuevo de la interfaz a `Shared/Localizable.xcstrings` con su traducción al inglés, y si
+añadiste archivos regenera el proyecto con `xcodegen generate` (sin cambiar el equipo de firma en
+el `.pbxproj`). Más detalles en [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## Apoya el proyecto
+
+Personal Limits es gratis y de código abierto. Si te resulta útil, puedes invitarme a un café en
+[Buy Me a Coffee](https://buymeacoffee.com/ericmargayv) o donar por [PayPal](https://paypal.me/ericmargay).
+
+## Licencia
+
+[MIT](LICENSE). Puedes usarlo, modificarlo y redistribuirlo, también con fines comerciales,
+manteniendo el aviso de copyright.
 
 ## Créditos
 

@@ -1273,6 +1273,22 @@
         }
       }
     },
+    "Código fuente (MIT)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Source code (MIT)"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Código fuente (MIT)"
+          }
+        }
+      }
+    },
     "Datos enviados correctamente.": {
       "localizations": {
         "en": {
@@ -1435,22 +1451,6 @@
     },
     "ESP32": {
       "shouldTranslate": false
-    },
-    "ESP32 + anillo de 16 NeoPixels + carcasa, con el firmware cargado. Lo enchufas, le das tu Wi‑Fi y aparece aquí arriba automáticamente.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ESP32 + 16‑NeoPixel ring + enclosure, with the firmware preloaded. Plug it in, give it your Wi‑Fi and it shows up above automatically."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ESP32 + anillo de 16 NeoPixels + carcasa, con el firmware cargado. Lo enchufas, le das tu Wi‑Fi y aparece aquí arriba automáticamente."
-          }
-        }
-      }
     },
     "ESP32 / NeoPixels": {
       "shouldTranslate": false
@@ -2354,6 +2354,22 @@
         }
       }
     },
+    "Montar el módulo": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Build the module"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Montar el módulo"
+          }
+        }
+      }
+    },
     "Montarlo tú mismo (firmware en GitHub)": {
       "localizations": {
         "en": {
@@ -2414,38 +2430,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Máximo: %@ · %@"
-          }
-        }
-      }
-    },
-    "Módulo ESP32 ya montado (Etsy)": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ready-made ESP32 module (Etsy)"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Módulo ESP32 ya montado (Etsy)"
-          }
-        }
-      }
-    },
-    "Módulo listo para usar": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ready-to-use module"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Módulo listo para usar"
           }
         }
       }
@@ -2997,18 +2981,18 @@
         }
       }
     },
-    "Refleja tu uso con LEDs en el escritorio. Puedes montarlo tú con el firmware del repositorio o pedirlo listo para enchufar.": {
+    "Refleja tu uso con LEDs en el escritorio. El firmware es abierto y está en el repositorio, con la lista de piezas y cómo montarlo.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Show your usage with LEDs on your desk. Build it yourself with the firmware in the repository or order it ready to plug in."
+            "value": "Shows your usage with LEDs on your desk. The firmware is open source and lives in the repository, with the parts list and how to build it."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Refleja tu uso con LEDs en el escritorio. Puedes montarlo tú con el firmware del repositorio o pedirlo listo para enchufar."
+            "value": "Refleja tu uso con LEDs en el escritorio. El firmware es abierto y está en el repositorio, con la lista de piezas y cómo montarlo."
           }
         }
       }
@@ -3605,6 +3589,22 @@
         }
       }
     },
+    "Un ESP32 y un anillo de 16 NeoPixels. El firmware es abierto: lo cargas, le das tu Wi‑Fi y aparece aquí arriba automáticamente.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "An ESP32 and a 16-NeoPixel ring. The firmware is open source: flash it, give it your Wi‑Fi and it shows up here automatically."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un ESP32 y un anillo de 16 NeoPixels. El firmware es abierto: lo cargas, le das tu Wi‑Fi y aparece aquí arriba automáticamente."
+          }
+        }
+      }
+    },
     "Uso": {
       "localizations": {
         "en": {
@@ -3681,22 +3681,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ver el estado del servicio"
-          }
-        }
-      }
-    },
-    "Ver el módulo en Etsy": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "See the module on Etsy"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ver el módulo en Etsy"
           }
         }
       }
@@ -4148,22 +4132,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "¿Desconectar %@?"
-          }
-        }
-      }
-    },
-    "¿Prefieres uno ya montado?": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Prefer one that's ready to go?"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "¿Prefieres uno ya montado?"
           }
         }
       }

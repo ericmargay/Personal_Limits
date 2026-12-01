@@ -3,11 +3,28 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Personal Limits — Tus límites de Claude y Codex, de un vistazo</title>
-  <meta name="description" content="Personal Limits muestra en iPhone, iPad y Apple Watch los límites de sesión y semanales de Claude Code y Codex, con widgets y cuenta atrás. Y los enciende en tu escritorio con un ESP32 y NeoPixels.">
-  <meta property="og:title" content="Personal Limits — sabe cuánto te queda">
-  <meta property="og:description" content="Límites de Claude Code y Codex en tu iPhone, iPad, Apple Watch y en LEDs de escritorio.">
+  <title>Personal Limits — Tus límites de IA, de un vistazo</title>
+  <meta name="description" content="Personal Limits muestra en iPhone, iPad y Apple Watch los límites de Claude, Codex, Cursor, Copilot y Grok, con widgets, historial y cuenta atrás hasta el reinicio. Gratis y de código abierto.">
+  <link rel="canonical" href="https://ericmargay.github.io/Personal_Limits/">
+  <!-- Vista previa al compartir el enlace (WhatsApp, Facebook, LinkedIn, X). -->
   <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Personal Limits">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:url" content="https://ericmargay.github.io/Personal_Limits/">
+  <meta property="og:title" content="Personal Limits — sabe cuánto te queda antes de que tu IA te frene">
+  <meta property="og:description" content="Tus límites de Claude, Codex, Cursor, Copilot y Grok en el iPhone, el Apple Watch y los widgets, con cuenta atrás hasta el reinicio. Gratis y de código abierto.">
+  <meta property="og:image" content="https://ericmargay.github.io/Personal_Limits/og-image.png">
+  <meta property="og:image:secure_url" content="https://ericmargay.github.io/Personal_Limits/og-image.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Icono de Personal Limits con el lema: sabe cuánto te queda antes de que tu IA te frene">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Personal Limits — sabe cuánto te queda antes de que tu IA te frene">
+  <meta name="twitter:description" content="Tus límites de Claude, Codex, Cursor, Copilot y Grok en el iPhone, el Apple Watch y los widgets. Gratis y de código abierto.">
+  <meta name="twitter:image" content="https://ericmargay.github.io/Personal_Limits/og-image.png">
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -21,7 +38,8 @@
       <a href="#esp32">ESP32</a>
       <a href="#privacidad">Privacidad</a>
       <a href="#faq">FAQ</a>
-      <a class="btn soon" href="#descarga">Próximamente en App Store</a>
+      <a href="#apoyar">Apoyar</a>
+      <a class="btn" href="manual.html">Instálala gratis</a>
     </nav>
   </div>
 </header>
@@ -34,7 +52,7 @@
         <h1>Sabe cuánto te queda.<br>Antes de que te frene.</h1>
         <p class="lead">Personal Limits muestra los límites de <strong>Claude Code</strong>, <strong>Codex</strong>, <strong>Cursor</strong>, <strong>Copilot</strong> y <strong>Grok</strong> en tu iPhone, iPad y Apple Watch, con cuenta atrás hasta el reinicio. Sin cuentas, sin servidores intermedios. Y si quieres, lo ves brillar en tu escritorio.</p>
         <div class="btn-row" id="descarga">
-          <a class="btn primary soon" href="#faq">Próximamente en la App Store</a>
+          <a class="btn primary" href="manual.html">Instálala gratis (manual)</a>
           <a class="btn" href="https://github.com/ericmargay/Personal_Limits">Código en GitHub</a>
         </div>
         <div class="platforms">
@@ -142,10 +160,9 @@
           <li>Firmware abierto en el repositorio para montarlo tú mismo.</li>
         </ul>
         <div class="btn-row">
-          <a class="btn etsy" href="https://www.etsy.com/shop/PersonalLimits">🛍️ Pide el módulo ya montado en Etsy</a>
-          <a class="btn" href="https://github.com/ericmargay/Personal_Limits/tree/master/firmware">Montarlo tú mismo</a>
+          <a class="btn primary" href="https://github.com/ericmargay/Personal_Limits/tree/master/firmware">Montarlo tú mismo</a>
         </div>
-        <p class="muted" style="font-size:.85rem;margin-top:12px">El módulo de Etsy incluye ESP32, anillo de 16 NeoPixels, carcasa y el firmware cargado: lo enchufas, le das tu Wi‑Fi y aparece en la app.</p>
+        <p class="muted" style="font-size:.85rem;margin-top:12px">Necesitas un ESP32 y un anillo de 16 NeoPixels. Cargas el firmware, le das tu Wi‑Fi y aparece solo en la app.</p>
       </div>
       <div>
         <div class="ledring">
@@ -165,16 +182,41 @@
         <div>
           <span class="eyebrow">Precio</span>
           <div class="big">Gratis</div>
-          <p class="muted">Sin suscripción, sin cuenta y sin anuncios.</p>
+          <p class="muted">Sin suscripción, sin cuenta y sin anuncios. Y de código abierto.</p>
         </div>
         <div>
           <ul class="check">
             <li>Todos los proveedores y todos los widgets incluidos.</li>
+            <li>Varias cuentas por proveedor e historial de uso.</li>
             <li>Apple Watch e iPad incluidos.</li>
             <li>Integración ESP32 incluida (el hardware es opcional).</li>
             <li>En español e inglés.</li>
           </ul>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="codigo" style="background:var(--bg-2)">
+    <div class="wrap">
+      <span class="eyebrow">Código abierto</span>
+      <h2>Compílala en tu propio Xcode</h2>
+      <p class="lead">Todo el código (app, widgets, Apple Watch y firmware del ESP32) está en GitHub con licencia MIT. Clónalo, pon tu equipo de firma con un comando y ejecútalo en tu iPhone; vale una cuenta de Apple gratuita.</p>
+      <div class="btn-row">
+        <a class="btn primary" href="manual.html">Manual paso a paso</a>
+        <a class="btn" href="https://github.com/ericmargay/Personal_Limits">Ver el repositorio</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="apoyar">
+    <div class="wrap support">
+      <span class="eyebrow">Apoya el proyecto</span>
+      <h2>¿Te ha ahorrado algún susto? Invítame a un café</h2>
+      <p class="lead">Personal Limits es gratis y lo seguirá siendo. Si te resulta útil, una donación ayuda a mantenerlo al día cada vez que un proveedor cambia algo.</p>
+      <div class="btn-row">
+        <a class="btn coffee" href="https://buymeacoffee.com/ericmargayv" target="_blank" rel="noopener">☕ Buy Me a Coffee</a>
+        <a class="btn paypal" href="https://paypal.me/ericmargay" target="_blank" rel="noopener">Donar con PayPal</a>
       </div>
     </div>
   </section>
@@ -206,7 +248,8 @@
       <details><summary>¿Puede la app gastar mi cuota o enviar mensajes en mi nombre?</summary><p>No. El token de Claude queda limitado al permiso <code>user:profile</code>, que solo permite leer el uso. El de Codex tampoco tiene acceso a las conversaciones.</p></details>
       <details><summary>¿Cada cuánto se actualizan los widgets?</summary><p>Piden una actualización cada 15 minutos; iOS concede a un widget visible unas 40–70 recargas al día, así que en la práctica cada 15–30 min. La app también actualiza en segundo plano y cada vez que la abres.</p></details>
       <details><summary>¿Funciona con claves API (pago por uso)?</summary><p>Todavía no. La app está pensada para los límites de las suscripciones (Pro/Max de Claude, Plus/Pro de ChatGPT).</p></details>
-      <details><summary>¿Necesito el módulo ESP32?</summary><p>No, es totalmente opcional. La app funciona igual sin él. Si lo quieres, puedes montarlo con el firmware abierto o pedirlo ya montado en Etsy.</p></details>
+      <details><summary>¿Necesito el módulo ESP32?</summary><p>No, es totalmente opcional. La app funciona igual sin él. Si lo quieres, puedes montarlo con el firmware abierto del repositorio.</p></details>
+      <details><summary>¿Puedo compilarla yo mismo o modificarla?</summary><p>Sí. El código es abierto con licencia MIT. El <a href="manual.html">manual de instalación</a> explica paso a paso cómo ejecutarla en tu iPhone con tu propia cuenta de Apple (vale una gratuita), sin saber programar.</p></details>
       <details><summary>¿Está afiliada a Anthropic u OpenAI?</summary><p>No. Personal Limits es un proyecto independiente. Usa endpoints no documentados que los propios CLIs utilizan y que podrían cambiar sin aviso.</p></details>
       <details><summary>¿Qué pasa si Anthropic u OpenAI bloquean el acceso o invalidan mi sesión?</summary><p>Puede ocurrir en cualquier momento y sin previo aviso: los endpoints no están garantizados para terceros. Si pasa, la app, el widget y el Apple Watch muestran el mismo aviso (por ejemplo "vuelve a iniciar sesión" o "no disponible") y publicamos la situación en la <a href="status.html">página de estado</a>. Buscaremos una alternativa, pero no podemos garantizar que el dato vuelva a estar disponible ni que sea igual de preciso. Mientras tanto, siempre puedes consultar <code>/usage</code> en Claude Code o Codex CLI.</p></details>
     </div>
@@ -221,10 +264,12 @@
         <a href="#caracteristicas">Características</a>
         <a href="#widgets">Widgets</a>
         <a href="#esp32">ESP32</a>
+        <a href="manual.html">Manual</a>
         <a href="status.html">Estado</a>
         <a href="support.html">Soporte</a>
         <a href="privacy.html">Privacidad</a>
         <a href="terms.html">Términos</a>
+        <a href="#apoyar">Apoyar</a>
         <a href="https://github.com/ericmargay/Personal_Limits">GitHub</a>
       </div>
     </div>
