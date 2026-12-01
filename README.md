@@ -21,7 +21,8 @@ App de código abierto para iPhone, iPad y Apple Watch (SwiftUI) que muestra los
   actual ("a este ritmo llegarás al límite a las…") y exportación a CSV. Solo en el dispositivo.
 - **Envío a un ESP32** por Wi‑Fi para reflejar el uso con NeoPixels (firmware abierto en `firmware/`).
 - **Sin anuncios** ni SDK de terceros. Gratis y con licencia MIT: compílala en tu propio Xcode.
-- **Sitio web** para GitHub Pages en `docs/` (landing, privacidad, términos, soporte).
+- **Sitio web** para GitHub Pages en `docs/` (landing, manual de instalación, privacidad, términos, soporte).
+  La imagen que aparece al compartir el enlace es `docs/og-image.png`; se regenera con `scripts/make-og-image.sh`.
 
 Usa endpoints no documentados de Claude Code y Codex CLI que pueden cambiar sin aviso.
 
@@ -51,6 +52,9 @@ docs/                       Sitio web estático para GitHub Pages
 - Opcional: [XcodeGen](https://github.com/yonaskolb/XcodeGen) (`brew install xcodegen`) si editas `project.yml`.
 
 ## Compilar en tu Xcode
+
+> ¿Primera vez con Xcode? Sigue el **[manual de instalación paso a paso](https://ericmargay.github.io/Personal_Limits/manual.html)**,
+> pensado para quien no programa. Aquí abajo va la versión corta.
 
 El proyecto no lleva el equipo de firma ni los identificadores de nadie: cada persona pone los
 suyos en `Config/Local.xcconfig`, que no se sube al repositorio. De ahí salen los cuatro bundle
